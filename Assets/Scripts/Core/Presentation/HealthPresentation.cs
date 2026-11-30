@@ -9,6 +9,9 @@ public abstract class HealthPresentation : MonoBehaviour
 
     public abstract Vector3 FeedbackPosition { get; }
 
+    protected virtual Vector3 PopularityRewardPosition => FeedbackPosition;
+    protected virtual Vector3 MoneyRewardPosition => PopularityRewardPosition + Vector3.up * 0.5f;
+
     public void ShowDamage(int currentHealth, int maxHealth)
     {
         SetHealth(currentHealth, maxHealth);
@@ -18,6 +21,15 @@ public abstract class HealthPresentation : MonoBehaviour
     public void ShowHealing(int currentHealth, int maxHealth)
     {
         SetHealth(currentHealth, maxHealth);
+    }
+
+    public void ShowReward(RewardResult reward, Vector3 moveDirection, Material popularityMaterial)
+    {
+        if (reward.Money <= 0 && reward.Popularity <= 0)
+            return;
+
+        FloatingTag floatingTag = CreateFloatingTag();
+        floatingTag.ShowReward(reward, MoneyRewardPosition, PopularityRewardPosition, moveDirection, popularityMaterial);
     }
 
     public void ShowLastStand(GenrePassiveType passiveType, int currentHealth, int maxHealth)

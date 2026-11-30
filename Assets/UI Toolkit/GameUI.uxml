@@ -81,4 +81,34 @@
         </ui:VisualElement>
         <ui:VisualElement class="genre-divider"/>
     </ui:VisualElement>
+
+    <ui:VisualElement name="LeftSimonBoard" class="simon-board simon-board-left" picking-mode="Ignore">
+        <SimonSegment name="LeftSimonUp" class="simon-segment simon-up" active-color="#A564E6" />
+        <SimonSegment name="LeftSimonRight" class="simon-segment simon-right" active-color="#FF2A2A" />
+        <SimonSegment name="LeftSimonDown" class="simon-segment simon-down" active-color="#EBBE41" />
+        <SimonSegment name="LeftSimonLeft" class="simon-segment simon-left" active-color="#2242FF"/>
+
+        <ui:VisualElement name="LeftSimonIconGlow" class="simon-icon simon-icon-glow" picking-mode="Ignore" />
+        <ui:VisualElement name="LeftSimonIcon" class="simon-icon" picking-mode="Ignore" />
+
+        <ui:Label text="W" class="keybind-circle simon-key simon-key-up" picking-mode="Ignore" />
+        <ui:Label text="D" class="keybind-circle simon-key simon-key-right" picking-mode="Ignore" />
+        <ui:Label text="S" class="keybind-circle simon-key simon-key-down" picking-mode="Ignore" />
+        <ui:Label text="A" class="keybind-circle simon-key simon-key-left" picking-mode="Ignore" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="RightSimonBoard" class="simon-board simon-board-right" picking-mode="Ignore">
+        <SimonSegment name="RightSimonUp" class="simon-segment simon-up" active-color="#A564E6"/>
+        <SimonSegment name="RightSimonRight" class="simon-segment simon-right" active-color="#FF2A2A"/>
+        <SimonSegment name="RightSimonDown" class="simon-segment simon-down" active-color="#EBBE41" />
+        <SimonSegment name="RightSimonLeft" class="simon-segment simon-left" active-color="#2242FF" />
+
+        <ui:VisualElement name="RightSimonIconGlow" class="simon-icon simon-icon-glow" picking-mode="Ignore" />
+        <ui:VisualElement name="RightSimonIcon" class="simon-icon" picking-mode="Ignore" />
+
+        <ui:Label text="8" class="keybind-circle simon-key simon-key-up" picking-mode="Ignore" />
+        <ui:Label text="6" class="keybind-circle simon-key simon-key-right" picking-mode="Ignore" />
+        <ui:Label text="5" class="keybind-circle simon-key simon-key-down" picking-mode="Ignore" />
+        <ui:Label text="4" class="keybind-circle simon-key simon-key-left" picking-mode="Ignore" />
+    </ui:VisualElement>
 </ui:UXML>

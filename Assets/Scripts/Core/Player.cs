@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class Player
 {
@@ -8,22 +9,12 @@ public class Player
 
     private StatsConfig Config => GameManager.Instance.Config;
 
-    private GenreNode _currentGenre = GameManager.Instance.Config.StartingGenre;
-
-    public GenreNode CurrentGenre
-    {
-        get => _currentGenre;
-        private set
-        {
-            _currentGenre = value;
-            OnGenreChanged?.Invoke(value);
-        }
-    }
+    public GenreNode CurrentGenre { get; private set; } = GameManager.Instance.Config.StartingGenre;
 
     public event Action<GenreNode> OnGenreChanged;
     public event Action OnGenreChoiceAvailable;
     private int pendingGenreChoices;
-    private bool genreChoiceActive;
+    public bool IsGenreChoiceActive { get; private set; }
 
     public event Action<UnitType> OnUnitPurchaseFailed;
 
@@ -40,7 +31,7 @@ public class Player
 
     private void TryOpenGenreChoice()
     {
-        if (genreChoiceActive)
+        if (IsGenreChoiceActive)
             return;
 
         if (pendingGenreChoices <= 0)
@@ -53,7 +44,7 @@ public class Player
             return;
         }
 
-        genreChoiceActive = true;
+        IsGenreChoiceActive = true;
         OnGenreChoiceAvailable?.Invoke();
     }
 
@@ -62,9 +53,10 @@ public class Player
         CurrentGenre = nextGenre;
 
         pendingGenreChoices--;
-        genreChoiceActive = false;
+        IsGenreChoiceActive = false;
 
         TryOpenGenreChoice();
+        OnGenreChanged?.Invoke(CurrentGenre);
     }
 
     public bool BuyUnit(UnitType unitType)

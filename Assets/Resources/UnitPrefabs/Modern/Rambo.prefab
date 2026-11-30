@@ -138,8 +138,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitPresentation
   shaker: {fileID: -8224123245445264667}
+  floatingTagPrefab: {fileID: 5266329344428490568, guid: f698fff105e991e4db4a2ecb38683c9f, type: 3}
   hpBar: {fileID: 2527520258465588784}
-  unitTagPrefab: {fileID: 5266329344428490568, guid: f698fff105e991e4db4a2ecb38683c9f, type: 3}
   moneyRewardSpawnPoint: {fileID: 3467222652906025692}
   popularityRewardSpawnPoint: {fileID: 1687209886420061200}
   visualRoot: {fileID: 8074326650366200377}

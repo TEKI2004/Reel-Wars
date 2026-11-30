@@ -181,6 +181,78 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonLeftUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""18bfd26b-bc18-47ab-b6bd-164a79e720c6"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonLeftRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""2d9b84dd-c239-4d1a-a26c-798127afad78"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonLeftDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""125234e2-587f-41f5-b5da-c7ab2b64e854"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonLeftLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""444d0ed0-b407-45a2-9b9f-8f148da46797"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonRightUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""79cfb73b-b537-48b8-93be-057717cce3d8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonRightRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""e51d7758-0afd-4630-a01f-2bb9add51c6e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonRightDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""59796677-a208-403a-8df0-08f12cfe2b11"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SimonRightLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""2e07fb83-f85f-48ad-86a4-1eec7464b85b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -293,6 +365,94 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""ChooseRightBottom"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8b7acae6-ae02-4646-a5dd-94957d15c196"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""SimonLeftUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e6f62178-372b-4a15-b4d2-cb72af949ab1"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""SimonLeftRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""987b21f6-d77c-4d43-b77a-038956d87797"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SimonLeftDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ac99c93d-7a8e-4031-ac5c-87d54544efde"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SimonLeftLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""227c963c-fca2-4f0a-b0d9-60e7423959cc"",
+                    ""path"": ""<Keyboard>/numpad8"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SimonRightUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e7ade4c0-f3f8-48a0-87ad-a6fe17b31488"",
+                    ""path"": ""<Keyboard>/numpad6"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SimonRightRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""338931d0-d6f1-4b1c-b540-dd310f5d6613"",
+                    ""path"": ""<Keyboard>/numpad5"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SimonRightDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3ed40363-22ff-4f2d-a11f-47d1806ec4fb"",
+                    ""path"": ""<Keyboard>/numpad4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""SimonRightLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -372,6 +532,14 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
         m_Gameplay_ChooseLeftBottom = m_Gameplay.FindAction("ChooseLeftBottom", throwIfNotFound: true);
         m_Gameplay_ChooseRightTop = m_Gameplay.FindAction("ChooseRightTop", throwIfNotFound: true);
         m_Gameplay_ChooseRightBottom = m_Gameplay.FindAction("ChooseRightBottom", throwIfNotFound: true);
+        m_Gameplay_SimonLeftUp = m_Gameplay.FindAction("SimonLeftUp", throwIfNotFound: true);
+        m_Gameplay_SimonLeftRight = m_Gameplay.FindAction("SimonLeftRight", throwIfNotFound: true);
+        m_Gameplay_SimonLeftDown = m_Gameplay.FindAction("SimonLeftDown", throwIfNotFound: true);
+        m_Gameplay_SimonLeftLeft = m_Gameplay.FindAction("SimonLeftLeft", throwIfNotFound: true);
+        m_Gameplay_SimonRightUp = m_Gameplay.FindAction("SimonRightUp", throwIfNotFound: true);
+        m_Gameplay_SimonRightRight = m_Gameplay.FindAction("SimonRightRight", throwIfNotFound: true);
+        m_Gameplay_SimonRightDown = m_Gameplay.FindAction("SimonRightDown", throwIfNotFound: true);
+        m_Gameplay_SimonRightLeft = m_Gameplay.FindAction("SimonRightLeft", throwIfNotFound: true);
     }
 
     ~@GameInputActions()
@@ -462,6 +630,14 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_ChooseLeftBottom;
     private readonly InputAction m_Gameplay_ChooseRightTop;
     private readonly InputAction m_Gameplay_ChooseRightBottom;
+    private readonly InputAction m_Gameplay_SimonLeftUp;
+    private readonly InputAction m_Gameplay_SimonLeftRight;
+    private readonly InputAction m_Gameplay_SimonLeftDown;
+    private readonly InputAction m_Gameplay_SimonLeftLeft;
+    private readonly InputAction m_Gameplay_SimonRightUp;
+    private readonly InputAction m_Gameplay_SimonRightRight;
+    private readonly InputAction m_Gameplay_SimonRightDown;
+    private readonly InputAction m_Gameplay_SimonRightLeft;
     /// <summary>
     /// Provides access to input actions defined in input action map "Gameplay".
     /// </summary>
@@ -513,6 +689,38 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Gameplay/ChooseRightBottom".
         /// </summary>
         public InputAction @ChooseRightBottom => m_Wrapper.m_Gameplay_ChooseRightBottom;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonLeftUp".
+        /// </summary>
+        public InputAction @SimonLeftUp => m_Wrapper.m_Gameplay_SimonLeftUp;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonLeftRight".
+        /// </summary>
+        public InputAction @SimonLeftRight => m_Wrapper.m_Gameplay_SimonLeftRight;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonLeftDown".
+        /// </summary>
+        public InputAction @SimonLeftDown => m_Wrapper.m_Gameplay_SimonLeftDown;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonLeftLeft".
+        /// </summary>
+        public InputAction @SimonLeftLeft => m_Wrapper.m_Gameplay_SimonLeftLeft;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonRightUp".
+        /// </summary>
+        public InputAction @SimonRightUp => m_Wrapper.m_Gameplay_SimonRightUp;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonRightRight".
+        /// </summary>
+        public InputAction @SimonRightRight => m_Wrapper.m_Gameplay_SimonRightRight;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonRightDown".
+        /// </summary>
+        public InputAction @SimonRightDown => m_Wrapper.m_Gameplay_SimonRightDown;
+        /// <summary>
+        /// Provides access to the underlying input action "Gameplay/SimonRightLeft".
+        /// </summary>
+        public InputAction @SimonRightLeft => m_Wrapper.m_Gameplay_SimonRightLeft;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -569,6 +777,30 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
             @ChooseRightBottom.started += instance.OnChooseRightBottom;
             @ChooseRightBottom.performed += instance.OnChooseRightBottom;
             @ChooseRightBottom.canceled += instance.OnChooseRightBottom;
+            @SimonLeftUp.started += instance.OnSimonLeftUp;
+            @SimonLeftUp.performed += instance.OnSimonLeftUp;
+            @SimonLeftUp.canceled += instance.OnSimonLeftUp;
+            @SimonLeftRight.started += instance.OnSimonLeftRight;
+            @SimonLeftRight.performed += instance.OnSimonLeftRight;
+            @SimonLeftRight.canceled += instance.OnSimonLeftRight;
+            @SimonLeftDown.started += instance.OnSimonLeftDown;
+            @SimonLeftDown.performed += instance.OnSimonLeftDown;
+            @SimonLeftDown.canceled += instance.OnSimonLeftDown;
+            @SimonLeftLeft.started += instance.OnSimonLeftLeft;
+            @SimonLeftLeft.performed += instance.OnSimonLeftLeft;
+            @SimonLeftLeft.canceled += instance.OnSimonLeftLeft;
+            @SimonRightUp.started += instance.OnSimonRightUp;
+            @SimonRightUp.performed += instance.OnSimonRightUp;
+            @SimonRightUp.canceled += instance.OnSimonRightUp;
+            @SimonRightRight.started += instance.OnSimonRightRight;
+            @SimonRightRight.performed += instance.OnSimonRightRight;
+            @SimonRightRight.canceled += instance.OnSimonRightRight;
+            @SimonRightDown.started += instance.OnSimonRightDown;
+            @SimonRightDown.performed += instance.OnSimonRightDown;
+            @SimonRightDown.canceled += instance.OnSimonRightDown;
+            @SimonRightLeft.started += instance.OnSimonRightLeft;
+            @SimonRightLeft.performed += instance.OnSimonRightLeft;
+            @SimonRightLeft.canceled += instance.OnSimonRightLeft;
         }
 
         /// <summary>
@@ -610,6 +842,30 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
             @ChooseRightBottom.started -= instance.OnChooseRightBottom;
             @ChooseRightBottom.performed -= instance.OnChooseRightBottom;
             @ChooseRightBottom.canceled -= instance.OnChooseRightBottom;
+            @SimonLeftUp.started -= instance.OnSimonLeftUp;
+            @SimonLeftUp.performed -= instance.OnSimonLeftUp;
+            @SimonLeftUp.canceled -= instance.OnSimonLeftUp;
+            @SimonLeftRight.started -= instance.OnSimonLeftRight;
+            @SimonLeftRight.performed -= instance.OnSimonLeftRight;
+            @SimonLeftRight.canceled -= instance.OnSimonLeftRight;
+            @SimonLeftDown.started -= instance.OnSimonLeftDown;
+            @SimonLeftDown.performed -= instance.OnSimonLeftDown;
+            @SimonLeftDown.canceled -= instance.OnSimonLeftDown;
+            @SimonLeftLeft.started -= instance.OnSimonLeftLeft;
+            @SimonLeftLeft.performed -= instance.OnSimonLeftLeft;
+            @SimonLeftLeft.canceled -= instance.OnSimonLeftLeft;
+            @SimonRightUp.started -= instance.OnSimonRightUp;
+            @SimonRightUp.performed -= instance.OnSimonRightUp;
+            @SimonRightUp.canceled -= instance.OnSimonRightUp;
+            @SimonRightRight.started -= instance.OnSimonRightRight;
+            @SimonRightRight.performed -= instance.OnSimonRightRight;
+            @SimonRightRight.canceled -= instance.OnSimonRightRight;
+            @SimonRightDown.started -= instance.OnSimonRightDown;
+            @SimonRightDown.performed -= instance.OnSimonRightDown;
+            @SimonRightDown.canceled -= instance.OnSimonRightDown;
+            @SimonRightLeft.started -= instance.OnSimonRightLeft;
+            @SimonRightLeft.performed -= instance.OnSimonRightLeft;
+            @SimonRightLeft.canceled -= instance.OnSimonRightLeft;
         }
 
         /// <summary>
@@ -785,5 +1041,61 @@ public partial class @GameInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnChooseRightBottom(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonLeftUp" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonLeftUp(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonLeftRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonLeftRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonLeftDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonLeftDown(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonLeftLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonLeftLeft(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonRightUp" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonRightUp(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonRightRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonRightRight(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonRightDown" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonRightDown(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SimonRightLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSimonRightLeft(InputAction.CallbackContext context);
     }
 }

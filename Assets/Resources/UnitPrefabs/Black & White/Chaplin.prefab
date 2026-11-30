@@ -76,8 +76,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitPresentation
   shaker: {fileID: 3855080032318725900}
+  floatingTagPrefab: {fileID: 5266329344428490568, guid: f698fff105e991e4db4a2ecb38683c9f, type: 3}
   hpBar: {fileID: 6350801643818981336}
-  unitTagPrefab: {fileID: 5266329344428490568, guid: f698fff105e991e4db4a2ecb38683c9f, type: 3}
   moneyRewardSpawnPoint: {fileID: 5460019652242778323}
   popularityRewardSpawnPoint: {fileID: 4163499068326398988}
   visualRoot: {fileID: 8074326650366200377}
@@ -745,6 +745,10 @@ PrefabInstance:
     - target: {fileID: 3952297878427387972, guid: 2f4a2ba310f26a647a85a5051f7cac5c, type: 3}
       propertyPath: m_Name
       value: charlie_chaplin 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3952297878427387972, guid: 2f4a2ba310f26a647a85a5051f7cac5c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

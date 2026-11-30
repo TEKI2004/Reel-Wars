@@ -73,7 +73,7 @@ public class ClapperboardSpawnerUI : MonoBehaviour
         leftPlayer.OnGenreChanged -= UpdateLeftUnitTypes;
         rightPlayer.OnGenreChanged -= UpdateRightUnitTypes;
 
-        inputActions.Gameplay.Disable();
+        inputActions?.Gameplay.Disable();
     }
 
     private void GetUIComponents()

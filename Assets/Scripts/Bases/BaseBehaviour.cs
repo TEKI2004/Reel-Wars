@@ -7,6 +7,7 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
     private BasePresentation Presentation => presentation ??= GetComponent<BasePresentation>();
 
     private BaseHealth health;
+    public bool IsDestroyed => health?.IsDead ?? false;
 
     [Header("Spawn Settings")]
     [SerializeField] private BoxCollider spawnArea;

@@ -97,8 +97,8 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
 
     private void MoveForward()
     {
-        float moveSpeed = unitType.MoveSpeed * oscarSeason.MoveSpeedMultiplier;
-        transform.Translate(moveSpeed * Time.deltaTime * Vector3.right);
+        //float moveSpeed = unitType.MoveSpeed * oscarSeason.MoveSpeedMultiplier;
+        transform.Translate(unitType.MoveSpeed * Time.deltaTime * Vector3.right);
     }
 
     private void Attack(IAttackable target)
@@ -175,4 +175,42 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
     void IAttackableObserver.HandleObservedTargetDestroyed(IAttackable destroyedTarget) => Targeting.HandleObservedTargetDestroyed(destroyedTarget);
 
     public void MirrorVisual() => Presentation.MirrorVisual();
+
+#if UNITY_EDITOR
+    public bool EditorAutoWire()
+    {
+        attackRangeDetectorCollider =
+            FindChildComponent<BoxCollider>("AttackRangeDetector");
+
+        moveRangeDetectorCollider =
+            FindChildComponent<BoxCollider>("MoveRangeDetector");
+
+        bool complete =
+            attackRangeDetectorCollider != null &&
+            moveRangeDetectorCollider != null;
+
+        if (!complete)
+        {
+            Debug.LogError(
+                $"Could not fully auto-wire UnitBehaviour on '{name}'.\n" +
+                $"AttackRangeDetector: {attackRangeDetectorCollider != null}\n" +
+                $"MoveRangeDetector: {moveRangeDetectorCollider != null}",
+                this
+            );
+        }
+
+        return complete;
+    }
+
+    private T FindChildComponent<T>(string childName) where T : Component
+    {
+        foreach (Transform child in GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name == childName)
+                return child.GetComponent<T>();
+        }
+
+        return null;
+    }
+#endif
 }

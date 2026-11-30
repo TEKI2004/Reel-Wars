@@ -9,6 +9,8 @@ public class UnitPresentation : HealthPresentation
     [Required][SerializeField] private Transform visualRoot;
     internal Transform VisualRoot => visualRoot;
     public override Vector3 FeedbackPosition => hpBar.transform.position;
+    protected override Vector3 PopularityRewardPosition => popularityRewardSpawnPoint.position;
+    protected override Vector3 MoneyRewardPosition => moneyRewardSpawnPoint.position;
 
     protected override void SetHealth(int currentHealth, int maxHealth)
     {
@@ -20,11 +22,6 @@ public class UnitPresentation : HealthPresentation
         Vector3 scale = visualRoot.localScale;
         scale.z *= -1f;
         visualRoot.localScale = scale;
-    }
-    public void ShowReward(RewardResult reward, Vector3 moveDirection, Material popularityMaterial)
-    {
-        FloatingTag floatingTag = CreateFloatingTag();
-        floatingTag.ShowReward(reward, moneyRewardSpawnPoint.position, popularityRewardSpawnPoint.position, moveDirection, popularityMaterial);
     }
 
     public void ShowLifesteal(int currentHealth, int maxHealth)
@@ -48,21 +45,48 @@ public class UnitPresentation : HealthPresentation
     }
 
 #if UNITY_EDITOR
-    public void EditorAutoWire(FloatingTag sharedFloatingTagPrefab)
+    public bool EditorAutoWire(FloatingTag sharedFloatingTagPrefab)
     {
         visualRoot = FindChild("Visual");
+
         shaker = GetComponentInChildren<AttackedShaker>(true);
         hpBar = GetComponentInChildren<FloatingHpBar>(true);
-        floatingTagPrefab = sharedFloatingTagPrefab;
+
         moneyRewardSpawnPoint = FindChild("MoneyRewardSpawnPoint");
         popularityRewardSpawnPoint = FindChild("PopularityRewardSpawnPoint");
+
+        floatingTagPrefab = sharedFloatingTagPrefab;
+
+        bool complete =
+            visualRoot != null &&
+            shaker != null &&
+            hpBar != null &&
+            moneyRewardSpawnPoint != null &&
+            popularityRewardSpawnPoint != null &&
+            floatingTagPrefab != null;
+
+        if (!complete)
+        {
+            Debug.LogError(
+                $"Could not fully auto-wire UnitPresentation on '{name}'.\n" +
+                $"Visual: {visualRoot != null}\n" +
+                $"AttackedShaker: {shaker != null}\n" +
+                $"FloatingHpBar: {hpBar != null}\n" +
+                $"MoneyRewardSpawnPoint: {moneyRewardSpawnPoint != null}\n" +
+                $"PopularityRewardSpawnPoint: {popularityRewardSpawnPoint != null}\n" +
+                $"FloatingTagPrefab: {floatingTagPrefab != null}",
+                this
+            );
+        }
+
+        return complete;
     }
 
     private Transform FindChild(string childName)
     {
         foreach (Transform child in GetComponentsInChildren<Transform>(true))
         {
-            if (child.name == childName )
+            if (child.name == childName)
                 return child;
         }
 
