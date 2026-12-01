@@ -219,7 +219,7 @@ public class SimonQTEController : MonoBehaviour
 
         float disadvantage = (moneyDisadvantage + popularityDisadvantage) * 0.5f;
         float nextDelay = Random.Range(Config.MinInterval, Config.MaxInterval) * (1f - Config.MaxIntervalReduction * disadvantage);
-        Debug.Log($"Next delay is {nextDelay}");
+        Debug.Log($"Next delay is {nextDelay}. The disatvantage was {disadvantage}.");
         return nextDelay;
     }
 

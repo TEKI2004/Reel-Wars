@@ -7,12 +7,14 @@ public sealed class SimonQTESession
     private enum SessionState
     {
         Idle,
+        Showing,
         PlaybackDelay,
         PlaybackFlash,
         PlaybackGap,
         AwaitingInput,
         ShowingSuccess,
-        ShowingFailure
+        ShowingFailure,
+        Hiding
     }
 
     private const int MaxAttempts = 2;
@@ -70,12 +72,15 @@ public sealed class SimonQTESession
 
         failedAttempts = 0;
 
-        StartPlayback();
+        state = SessionState.Showing;
+        stateTime = 0f;
+
+        view.Show(StartPlayback);
     }
 
     public void Tick(float deltaTime)
     {
-        if (!IsActive || isPaused || deltaTime <= 0f)
+        if (!IsActive || isPaused || deltaTime <= 0f || state == SessionState.Showing || state == SessionState.Hiding)
             return;
 
         stateTime += deltaTime;
@@ -115,9 +120,16 @@ public sealed class SimonQTESession
                 bool success = state == SessionState.ShowingSuccess;
 
                 if (!success && failedAttempts < MaxAttempts)
+                {
                     StartPlayback();
+                }
                 else
-                    Complete(success);
+                {
+                    state = SessionState.Hiding;
+                    stateTime = 0f;
+
+                    view.Hide(() => Complete(success));
+                }
 
                 break;
         }
@@ -164,23 +176,17 @@ public sealed class SimonQTESession
 
         isPaused = paused;
 
-        if (!IsActive)
-            return;
-
         if (paused)
-        {
-            view.Hide();
             return;
-        }
 
-        if (state == SessionState.ShowingSuccess || state == SessionState.ShowingFailure)
+        switch (state)
         {
-            view.Show();
-            ShowResult();
-        }
-        else
-        {
-            StartPlayback();
+            case SessionState.PlaybackDelay:
+            case SessionState.PlaybackFlash:
+            case SessionState.PlaybackGap:
+            case SessionState.AwaitingInput:
+                StartPlayback();
+                break;
         }
     }
 
@@ -188,13 +194,11 @@ public sealed class SimonQTESession
     {
         state = SessionState.Idle;
         stateTime = 0f;
-        isPaused = false;
 
         sequence = Array.Empty<SimonDirection>();
         litInputDirection = null;
 
-        view.SetTimerProgress(0f);
-        view.Hide();
+        view.HideImmediately();
     }
 
     private void StartPlayback()
@@ -207,7 +211,7 @@ public sealed class SimonQTESession
         litInputDirection = null;
 
         view.SetTimerProgress(0f);
-        view.Show();
+        view.ResetVisuals();
     }
 
     private void StartPlaybackFlash()

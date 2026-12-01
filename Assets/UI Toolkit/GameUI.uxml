@@ -63,24 +63,6 @@
         <ui:Label name="RightBoxOffice" text="50M $" class="boxoffice-value money-value"/>
         <ui:VisualElement name="RightMoneySpentContainer" class="money-spent-container"/>
     </ui:VisualElement>
-    <ui:VisualElement name="LeftGenreChoiceFrame" class="genre-choice-frame genre-choice-frame-left">
-        <ui:VisualElement name="LeftTopGenreIcon" class="genre-icon top-genre-icon">
-            <ui:Label name="LeftTopGenreKey" text="W" class="keybind-circle top-genre-keybind-circle" />
-        </ui:VisualElement>
-        <ui:VisualElement name="LeftBottomGenreIcon" class="genre-icon bottom-genre-icon">
-            <ui:Label name="LeftBottomGenreKey" text="S" class="keybind-circle bottom-genre-keybind-circle" />
-        </ui:VisualElement>
-        <ui:VisualElement class="genre-divider"/>
-    </ui:VisualElement>
-    <ui:VisualElement name="RightGenreChoiceFrame" class="genre-choice-frame genre-choice-frame-right">
-        <ui:VisualElement name="RightTopGenreIcon" class="genre-icon top-genre-icon">
-            <ui:Label name="RightTopGenreKey" text="R&#x21E7;" class="keybind-circle top-genre-keybind-circle" />
-        </ui:VisualElement>
-        <ui:VisualElement name="RightBottomGenreIcon" class="genre-icon bottom-genre-icon">
-            <ui:Label name="RightBottomGenreKey" text="Ctrl" class="keybind-circle bottom-genre-keybind-circle" />
-        </ui:VisualElement>
-        <ui:VisualElement class="genre-divider"/>
-    </ui:VisualElement>
 
     <ui:VisualElement name="LeftSimonBoard" class="simon-board simon-board-left" picking-mode="Ignore">
         <SimonSegment name="LeftSimonUp" class="simon-segment simon-up" active-color="#A564E6" />
@@ -113,4 +95,24 @@
         <ui:Label text="5" class="keybind-circle simon-key simon-key-down" picking-mode="Ignore" />
         <ui:Label text="4" class="keybind-circle simon-key simon-key-left" picking-mode="Ignore" />
     </ui:VisualElement>
+
+    <ui:VisualElement name="LeftGenreChoiceFrame" class="genre-choice-frame genre-choice-frame-left">
+        <ui:VisualElement name="LeftTopGenreIcon" class="genre-icon top-genre-icon">
+            <ui:Label name="LeftTopGenreKey" text="W" class="keybind-circle top-genre-keybind-circle" />
+        </ui:VisualElement>
+        <ui:VisualElement name="LeftBottomGenreIcon" class="genre-icon bottom-genre-icon">
+            <ui:Label name="LeftBottomGenreKey" text="S" class="keybind-circle bottom-genre-keybind-circle" />
+        </ui:VisualElement>
+        <ui:VisualElement class="genre-divider"/>
+    </ui:VisualElement>
+    <ui:VisualElement name="RightGenreChoiceFrame" class="genre-choice-frame genre-choice-frame-right">
+        <ui:VisualElement name="RightTopGenreIcon" class="genre-icon top-genre-icon">
+            <ui:Label name="RightTopGenreKey" text="R&#x21E7;" class="keybind-circle top-genre-keybind-circle" />
+        </ui:VisualElement>
+        <ui:VisualElement name="RightBottomGenreIcon" class="genre-icon bottom-genre-icon">
+            <ui:Label name="RightBottomGenreKey" text="Ctrl" class="keybind-circle bottom-genre-keybind-circle" />
+        </ui:VisualElement>
+        <ui:VisualElement class="genre-divider"/>
+    </ui:VisualElement>
+
 </ui:UXML>

@@ -31,3 +31,11 @@ MonoBehaviour:
     Duration: 10
     MoveSpeedMultiplier: 1.5
     AttackSpeedMultiplier: 1.5
+  SimonQTE:
+    MinInterval: 2
+    MaxInterval: 5
+    MaxIntervalReduction: 0.8
+    InputTimeout: 3
+    BaseSequenceLength: 2
+    MoneyPerStep: 50
+    PopularityPerStep: 3

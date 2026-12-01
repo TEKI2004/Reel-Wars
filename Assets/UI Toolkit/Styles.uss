@@ -386,6 +386,8 @@
     top: 50%;
 }
 
+.simon-segment-base,
+.simon-segment-light,
 .simon-segment-wide-glow,
 .simon-segment-glow,
 .simon-segment-face {
@@ -397,15 +399,44 @@
     overflow: visible;
 }
 
+.simon-segment-wide-glow,
+.simon-segment-glow,
+.simon-segment-face {
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
+}
+
 .simon-segment-wide-glow {
     filter: blur(14px);
+}
+
+.simon-segment-glow {
+    filter: blur(4px);
+}
+
+.simon-lit .simon-segment-wide-glow {
     opacity: 0.85;
+    transition-duration: 0.06s;
+}
+
+.simon-lit .simon-segment-glow {
+    opacity: 0.8;
+    transition-duration: 0.06s;
+}
+
+.simon-lit .simon-segment-face {
+    opacity: 1;
+    transition-duration: 0.06s;
 }
 
 .simon-icon-glow {
-    display: none;
     filter: blur(5px);
-    opacity: 0.9;
+    opacity: 0;
+    transition-property: opacity, -unity-background-image-tint-color;
+    transition-duration: 0.1s;
+    transition-timing-function: ease-out;
 }
 
 .simon-warning .simon-icon {
@@ -423,7 +454,8 @@
 .simon-warning .simon-icon-glow,
 .simon-retry .simon-icon-glow,
 .simon-error .simon-icon-glow {
-    display: flex;
+    opacity: 0.9;
+    transition-duration: 0.06s;
 }
 
 .simon-timer-ring {
