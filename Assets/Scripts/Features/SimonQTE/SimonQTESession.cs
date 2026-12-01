@@ -7,6 +7,7 @@ public sealed class SimonQTESession
     private enum SessionState
     {
         Idle,
+        PlaybackDelay,
         PlaybackFlash,
         PlaybackGap,
         AwaitingInput,
@@ -16,6 +17,7 @@ public sealed class SimonQTESession
 
     private const int MaxAttempts = 2;
 
+    private const float PlaybackDelayDuration = 0.5f;
     private const float StepFlashDuration = 0.45f;
     private const float StepGapDuration = 0.15f;
     private const float ResultDisplayDuration = 0.8f;
@@ -80,6 +82,13 @@ public sealed class SimonQTESession
 
         switch (state)
         {
+            case SessionState.PlaybackDelay:
+                if (stateTime < PlaybackDelayDuration)
+                    return;
+
+                StartPlaybackFlash();
+                break;
+
             case SessionState.PlaybackFlash:
                 if (stateTime < StepFlashDuration)
                     return;
@@ -91,22 +100,7 @@ public sealed class SimonQTESession
                 break;
 
             case SessionState.PlaybackGap:
-                if (stateTime < StepGapDuration)
-                    return;
-
-                playbackIndex++;
-                stateTime = 0f;
-
-                if (playbackIndex >= sequence.Length)
-                {
-                    state = SessionState.AwaitingInput;
-                }
-                else
-                {
-                    state = SessionState.PlaybackFlash;
-                    view.SetDirectionLit(sequence[playbackIndex], true);
-                }
-
+                UpdatePlaybackGap();
                 break;
 
             case SessionState.AwaitingInput:
@@ -114,19 +108,16 @@ public sealed class SimonQTESession
                 break;
 
             case SessionState.ShowingSuccess:
-                if (stateTime >= ResultDisplayDuration)
-                    Complete(true);
-
-                break;
-
             case SessionState.ShowingFailure:
                 if (stateTime < ResultDisplayDuration)
                     return;
 
-                if (failedAttempts < MaxAttempts)
+                bool success = state == SessionState.ShowingSuccess;
+
+                if (!success && failedAttempts < MaxAttempts)
                     StartPlayback();
                 else
-                    Complete(false);
+                    Complete(success);
 
                 break;
         }
@@ -134,12 +125,13 @@ public sealed class SimonQTESession
 
     public void SubmitInput(SimonDirection direction)
     {
-        if (isPaused || state != SessionState.AwaitingInput)
+        if (!IsAwaitingInput)
             return;
 
         if (direction != sequence[inputIndex])
         {
             FailAttempt();
+            litInputDirection = direction;
             view.SetDirectionLit(direction, true);
             return;
         }
@@ -151,19 +143,19 @@ public sealed class SimonQTESession
         view.SetDirectionLit(direction, true);
 
         litInputDirection = direction;
-        stateTime = 0f;
         inputIndex++;
 
         if (inputIndex >= sequence.Length)
+        {
             StartResult(true);
+            return;
+        }
+
+        stateTime = 0f;
+        view.SetTimerProgress(1f);
     }
 
-    public void RejectInput()
-    {
-        Debug.LogWarning("Input Rejected.");
-        if (IsAwaitingInput)
-            FailAttempt();
-    }
+    public void RejectInput() => FailAttempt();
 
     public void SetPaused(bool paused)
     {
@@ -201,24 +193,59 @@ public sealed class SimonQTESession
         sequence = Array.Empty<SimonDirection>();
         litInputDirection = null;
 
+        view.SetTimerProgress(0f);
         view.Hide();
     }
 
     private void StartPlayback()
     {
-        state = SessionState.PlaybackFlash;
+        state = SessionState.PlaybackDelay;
         stateTime = 0f;
 
         playbackIndex = 0;
         inputIndex = 0;
         litInputDirection = null;
 
+        view.SetTimerProgress(0f);
         view.Show();
+    }
+
+    private void StartPlaybackFlash()
+    {
+        state = SessionState.PlaybackFlash;
+        stateTime = 0f;
+
         view.SetDirectionLit(sequence[playbackIndex], true);
+    }
+
+    private void UpdatePlaybackGap()
+    {
+        bool isLastStep = playbackIndex == sequence.Length - 1;
+        float gapDuration = StepGapDuration + (isLastStep ? PlaybackDelayDuration : 0f);
+
+        if (isLastStep)
+            view.SetTimerProgress((stateTime - StepGapDuration) / PlaybackDelayDuration);
+
+        if (stateTime < gapDuration)
+            return;
+
+        if (isLastStep)
+        {
+            state = SessionState.AwaitingInput;
+            stateTime = 0f;
+
+            view.SetTimerProgress(1f);
+            return;
+        }
+
+        playbackIndex++;
+        StartPlaybackFlash();
     }
 
     private void UpdateInput()
     {
+        view.SetTimerProgress(1f - stateTime / inputTimeout);
+
         if (stateTime >= inputTimeout)
         {
             FailAttempt();
@@ -260,7 +287,11 @@ public sealed class SimonQTESession
     {
         if (state == SessionState.ShowingFailure)
         {
-            view.SetIconState(SimonIconState.Error);
+            view.SetIconState(failedAttempts < MaxAttempts ? SimonIconState.Retry : SimonIconState.Error);
+
+            if (litInputDirection.HasValue)
+                view.SetDirectionLit(litInputDirection.Value, true);
+
             return;
         }
 

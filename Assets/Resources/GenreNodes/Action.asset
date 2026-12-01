@@ -15,7 +15,6 @@ MonoBehaviour:
   id: action
   Icon: {fileID: 21300000, guid: c2ead24111ff95a49a1ac841ba8db373, type: 3}
   GenreName: Action
-  PassiveDescription: Regeneration
   Passive:
     Type: 5
     Value: 0.2

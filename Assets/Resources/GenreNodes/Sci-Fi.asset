@@ -15,7 +15,6 @@ MonoBehaviour:
   id: sci-fi
   Icon: {fileID: 21300000, guid: 70024236f7e475a4eb6084f22c12a8fe, type: 3}
   GenreName: Sci-Fi
-  PassiveDescription: First Attack Bonus
   Passive:
     Type: 3
     Value: 0.5

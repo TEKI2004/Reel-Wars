@@ -412,11 +412,25 @@
     -unity-background-image-tint-color: rgb(255, 239, 190);
 }
 
+.simon-retry .simon-icon {
+    -unity-background-image-tint-color: rgb(255, 140, 50);
+}
+
 .simon-error .simon-icon {
     -unity-background-image-tint-color: rgb(255, 70, 70);
 }
 
 .simon-warning .simon-icon-glow,
+.simon-retry .simon-icon-glow,
 .simon-error .simon-icon-glow {
     display: flex;
+}
+
+.simon-timer-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    translate: -50% -50%;
 }

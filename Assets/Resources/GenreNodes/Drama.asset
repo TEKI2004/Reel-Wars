@@ -15,7 +15,6 @@ MonoBehaviour:
   id: drama
   Icon: {fileID: 21300000, guid: a097060447cea7a43bea74d7ed41c504, type: 3}
   GenreName: Drama
-  PassiveDescription: Twist on death
   Passive:
     Type: 6
     Value: 0.2

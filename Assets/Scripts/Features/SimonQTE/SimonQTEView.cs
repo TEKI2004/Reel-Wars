@@ -14,6 +14,7 @@ public enum SimonIconState
 {
     Idle,
     Warning,
+    Retry,
     Error
 }
 
@@ -21,6 +22,7 @@ public sealed class SimonQTEView
 {
     private readonly VisualElement board;
     private readonly Dictionary<SimonDirection, SimonSegment> segments;
+    private readonly SimonTimerRing timerRing;
 
     public SimonQTEView(VisualElement root, string side)
     {
@@ -34,6 +36,9 @@ public sealed class SimonQTEView
             [SimonDirection.Down] = GetSegment($"{side}SimonDown"),
             [SimonDirection.Left] = GetSegment($"{side}SimonLeft")
         };
+
+        timerRing = board.Q<SimonTimerRing>($"{side}SimonTimerRing") ?? throw new InvalidOperationException($"Missing UI element: {side}SimonTimerRing.");
+        timerRing.Progress = 0f;
 
         Hide();
     }
@@ -58,8 +63,11 @@ public sealed class SimonQTEView
     public void SetIconState(SimonIconState state)
     {
         board.EnableInClassList("simon-warning", state == SimonIconState.Warning);
+        board.EnableInClassList("simon-retry", state == SimonIconState.Retry);
         board.EnableInClassList("simon-error", state == SimonIconState.Error);
     }
+
+    public void SetTimerProgress(float progress) => timerRing.Progress = progress;
 
     public void ResetVisuals()
     {

@@ -90,6 +90,7 @@
 
         <ui:VisualElement name="LeftSimonIconGlow" class="simon-icon simon-icon-glow" picking-mode="Ignore" />
         <ui:VisualElement name="LeftSimonIcon" class="simon-icon" picking-mode="Ignore" />
+        <SimonTimerRing name="LeftSimonTimerRing" class="simon-timer-ring" progress="1" />
 
         <ui:Label text="W" class="keybind-circle simon-key simon-key-up" picking-mode="Ignore" />
         <ui:Label text="D" class="keybind-circle simon-key simon-key-right" picking-mode="Ignore" />
@@ -105,6 +106,7 @@
 
         <ui:VisualElement name="RightSimonIconGlow" class="simon-icon simon-icon-glow" picking-mode="Ignore" />
         <ui:VisualElement name="RightSimonIcon" class="simon-icon" picking-mode="Ignore" />
+        <SimonTimerRing name="RightSimonTimerRing" class="simon-timer-ring" progress="1" />
 
         <ui:Label text="8" class="keybind-circle simon-key simon-key-up" picking-mode="Ignore" />
         <ui:Label text="6" class="keybind-circle simon-key simon-key-right" picking-mode="Ignore" />

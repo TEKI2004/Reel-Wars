@@ -36,6 +36,9 @@ public class SimonQTEController : MonoBehaviour
     [Range(0f, 1f)][SerializeField] private float maxIntervalReduction = 0.8f;
     [MinValue(0.1f)][SerializeField] private float inputTimeout = 3f;
 
+    [Title("Sequence")]
+    [MinValue(0)][SerializeField] private int baseSequenceLength = 2;
+
     [Title("Rewards")]
     [MinValue(0)][SerializeField] private int moneyPerStep = 50;
     [MinValue(0)][SerializeField] private int popularityPerStep = 3;
@@ -188,7 +191,7 @@ public class SimonQTEController : MonoBehaviour
             side.RemainingDelay -= deltaTime;
 
             if (side.RemainingDelay <= 0f)
-                side.Session.Begin(2 + side.Player.Popularity.CurrentTier);
+                side.Session.Begin(baseSequenceLength + side.Player.Popularity.CurrentTier);
 
             return;
         }

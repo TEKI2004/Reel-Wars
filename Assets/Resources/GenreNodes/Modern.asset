@@ -15,7 +15,6 @@ MonoBehaviour:
   id: modern
   Icon: {fileID: 21300000, guid: 08c9235a30fb06143836824ee6607a6d, type: 3}
   GenreName: Modern
-  PassiveDescription: Critical Hit Chance
   Passive:
     Type: 2
     Value: 0.2
