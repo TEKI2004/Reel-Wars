@@ -19,6 +19,7 @@ public class StatsConfigData
     public SpamPunishmentConfigData SpamPunishment { get; set; }
     public PopularityConfigData Popularity { get; set; }
     public OscarSeasonConfigData OscarSeason { get; set; }
+    public SimonQTEConfigData SimonQTE { get; set; }
 }
 
 public class RewardConfigData
@@ -94,4 +95,17 @@ public class GenrePassiveConfigData
 {
     public GenrePassiveType? Type { get; set; }
     public float? Value { get; set; }
+}
+
+public class SimonQTEConfigData
+{
+    public float? MinInterval { get; set; }
+    public float? MaxInterval { get; set; }
+    public float? MaxIntervalReduction { get; set; }
+    public float? InputTimeout { get; set; }
+
+    public int? BaseSequenceLength { get; set; }
+
+    public int? MoneyPerStep { get; set; }
+    public int? PopularityPerStep { get; set; }
 }

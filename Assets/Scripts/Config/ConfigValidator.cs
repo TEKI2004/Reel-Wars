@@ -75,6 +75,7 @@ public static class ConfigValidator
         ValidateSpamPunishment(stats.SpamPunishment, errors);
         ValidatePopularity(stats.Popularity, defaults.Popularity, errors);
         ValidateOscarSeason(stats.OscarSeason, errors);
+        ValidateSimonQTE(stats.SimonQTE, defaults.SimonQTE, errors);
     }
 
     private static void ValidateRewards(RewardConfigData rewards, List<string> errors)
@@ -134,6 +135,29 @@ public static class ConfigValidator
         ValidateMin(oscarSeason.Duration, float.Epsilon, "Stats.OscarSeason.Duration must be greater than 0.", errors);
         ValidateMin(oscarSeason.MoveSpeedMultiplier, 1f, "Stats.OscarSeason.MoveSpeedMultiplier must be at least 1.", errors);
         ValidateMin(oscarSeason.AttackSpeedMultiplier, 1f, "Stats.OscarSeason.AttackSpeedMultiplier must be at least 1.", errors);
+    }
+
+    private static void ValidateSimonQTE(SimonQTEConfigData overrides, SimonQTEConfig defaults, List<string> errors)
+    {
+        if (overrides == null)
+            return;
+
+        float minInterval = overrides.MinInterval ?? defaults.MinInterval;
+        float maxInterval = overrides.MaxInterval ?? defaults.MaxInterval;
+        float maxIntervalReduction = overrides.MaxIntervalReduction ?? defaults.MaxIntervalReduction;
+        float inputTimeout = overrides.InputTimeout ?? defaults.InputTimeout;
+
+        ValidateRange(minInterval, 0.1f, float.MaxValue, "Stats.SimonQTE.MinInterval must be finite and at least 0.1.", errors);
+        ValidateRange(maxInterval, 0.1f, float.MaxValue, "Stats.SimonQTE.MaxInterval must be finite and at least 0.1.", errors);
+        ValidateRange(maxIntervalReduction, 0f, 1f, "Stats.SimonQTE.MaxIntervalReduction must be finite and between 0 and 1.", errors);
+        ValidateRange(inputTimeout, 0.1f, float.MaxValue, "Stats.SimonQTE.InputTimeout must be finite and at least 0.1.", errors);
+
+        if (minInterval > maxInterval)
+            errors.Add("Stats.SimonQTE.MinInterval cannot exceed MaxInterval.");
+
+        ValidateMin(overrides.BaseSequenceLength, 0, "Stats.SimonQTE.BaseSequenceLength cannot be negative.", errors);
+        ValidateMin(overrides.MoneyPerStep, 0, "Stats.SimonQTE.MoneyPerStep cannot be negative.", errors);
+        ValidateMin(overrides.PopularityPerStep, 0, "Stats.SimonQTE.PopularityPerStep cannot be negative.", errors);
     }
 
     private static void ValidateUnits(
@@ -398,6 +422,13 @@ public static class ConfigValidator
         if (value.HasValue && value.Value < min)
             errors.Add(message);
     }
+
+    private static void ValidateRange(float value, float min, float max, string message, List<string> errors)
+    {
+        if (float.IsNaN(value) || value < min || value > max)
+            errors.Add(message);
+    }
+
     private static void ValidateRequiredFile(string path, string description, List<string> errors)
     {
         if (!File.Exists(path))

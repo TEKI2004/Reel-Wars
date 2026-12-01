@@ -69,6 +69,20 @@ public class StatsConfig : ScriptableObject
     [InlineProperty]
     [HideLabel]
     public OscarSeasonConfig OscarSeason;
+
+    // ─────────────────────────────────────────────
+    // Simon QTE
+    // ─────────────────────────────────────────────
+    [BoxGroup("Simon QTE")]
+    [InlineProperty]
+    [HideLabel]
+    public SimonQTEConfig SimonQTE = new();
+
+    private void OnValidate()
+    {
+        SimonQTE ??= new();
+        SimonQTE.MaxInterval = Mathf.Max(SimonQTE.MinInterval, SimonQTE.MaxInterval);
+    }
 }
 
 
@@ -196,8 +210,6 @@ public class PopularityConfig
     }
 }
 
-
-
 [Serializable]
 public class OscarSeasonConfig
 {
@@ -212,4 +224,48 @@ public class OscarSeasonConfig
     [MinValue(1f)]
     [SuffixLabel("×", Overlay = true)]
     public float AttackSpeedMultiplier;
+}
+
+[Serializable]
+public class SimonQTEConfig
+{
+    [HorizontalGroup("Columns", 0.5f, PaddingRight = 6)]
+    [VerticalGroup("Columns/Left")]
+    [BoxGroup("Columns/Left/Interval")]
+    [LabelText("Min")]
+    [LabelWidth(35)]
+    [SuffixLabel("s", Overlay = true)]
+    [MinValue(0.1f)] public float MinInterval;
+
+    [BoxGroup("Columns/Left/Interval")]
+    [LabelText("Max")]
+    [LabelWidth(35)]
+    [SuffixLabel("s", Overlay = true)]
+    [MinValue(0.1f)] public float MaxInterval;
+
+    [BoxGroup("Columns/Left/Max Interval Reduction")]
+    [HideLabel][Range(0f, 1f)] public float MaxIntervalReduction;
+
+    [VerticalGroup("Columns/Right")]
+    [BoxGroup("Columns/Right/Sequence")]
+    [LabelText("Timeout")]
+    [LabelWidth(75)]
+    [SuffixLabel("s", Overlay = true)]
+    [MinValue(0.1f)] public float InputTimeout;
+
+    [BoxGroup("Columns/Right/Sequence")]
+    [LabelText("Base Length")]
+    [LabelWidth(75)]
+    [MinValue(0)] public int BaseSequenceLength;
+
+    [BoxGroup("Columns/Right/Rewards per Step")]
+    [LabelText("Money")]
+    [LabelWidth(75)]
+    [SuffixLabel("M $", Overlay = true)]
+    [MinValue(0)] public int MoneyPerStep;
+
+    [BoxGroup("Columns/Right/Rewards per Step")]
+    [LabelText("Popularity")]
+    [LabelWidth(75)]
+    [MinValue(0)] public int PopularityPerStep;
 }

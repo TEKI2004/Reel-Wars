@@ -1,5 +1,4 @@
-﻿using Sirenix.OdinInspector;
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -30,18 +29,7 @@ public class SimonQTEController : MonoBehaviour
         public Action FinishedAction;
     }
 
-    [Title("Timing")]
-    [MinValue(0.1f)][SerializeField] private float minInterval = 10f;
-    [MinValue(0.1f)][SerializeField] private float maxInterval = 25f;
-    [Range(0f, 1f)][SerializeField] private float maxIntervalReduction = 0.8f;
-    [MinValue(0.1f)][SerializeField] private float inputTimeout = 3f;
-
-    [Title("Sequence")]
-    [MinValue(0)][SerializeField] private int baseSequenceLength = 2;
-
-    [Title("Rewards")]
-    [MinValue(0)][SerializeField] private int moneyPerStep = 50;
-    [MinValue(0)][SerializeField] private int popularityPerStep = 3;
+    private SimonQTEConfig Config => GameManager.Instance.Config.SimonQTE;
 
     private static readonly SimonDirection[] Directions = { SimonDirection.Up, SimonDirection.Right, SimonDirection.Down, SimonDirection.Left };
 
@@ -110,11 +98,6 @@ public class SimonQTEController : MonoBehaviour
         inputActions?.Dispose();
     }
 
-    private void OnValidate()
-    {
-        maxInterval = Mathf.Max(minInterval, maxInterval);
-    }
-
     private PlayerSide CreateSide(VisualElement root, string sideName, BaseBehaviour playerBase, Player opponent, InputAction[] actions)
     {
         PlayerSide side = new()
@@ -123,9 +106,9 @@ public class SimonQTEController : MonoBehaviour
             Player = playerBase.Player,
             Opponent = opponent,
             Presentation = playerBase.GetComponent<BasePresentation>(),
-            Session = new SimonQTESession(new SimonQTEView(root, sideName), inputTimeout),
+            Session = new SimonQTESession(new SimonQTEView(root, sideName), Config.InputTimeout),
             Actions = actions,
-            RemainingDelay = Random.Range(minInterval, maxInterval)
+            RemainingDelay = Random.Range(Config.MinInterval, Config.MaxInterval)
         };
 
         side.PauseAction = () =>
@@ -191,7 +174,7 @@ public class SimonQTEController : MonoBehaviour
             side.RemainingDelay -= deltaTime;
 
             if (side.RemainingDelay <= 0f)
-                side.Session.Begin(baseSequenceLength + side.Player.Popularity.CurrentTier);
+                side.Session.Begin(Config.BaseSequenceLength + side.Player.Popularity.CurrentTier);
 
             return;
         }
@@ -217,10 +200,10 @@ public class SimonQTEController : MonoBehaviour
             return;
         }
 
-        int money = sequenceLength * moneyPerStep;
+        int money = sequenceLength * Config.MoneyPerStep;
         side.Player.BoxOffice.Add(money);
 
-        int popularity = side.Player.Popularity.Add(sequenceLength * popularityPerStep);
+        int popularity = side.Player.Popularity.Add(sequenceLength * Config.PopularityPerStep);
 
         RewardResult reward = new(popularity, money);
         side.Presentation.ShowReward(reward, Vector3.zero, side.Presentation.NeonMaterial);
@@ -235,7 +218,7 @@ public class SimonQTEController : MonoBehaviour
         float popularityDisadvantage = Mathf.Clamp01(((float)opponent.Popularity.CurrentPoints - player.Popularity.CurrentPoints) / popularityScale);
 
         float disadvantage = (moneyDisadvantage + popularityDisadvantage) * 0.5f;
-        float nextDelay = Random.Range(minInterval, maxInterval) * (1f - maxIntervalReduction * disadvantage);
+        float nextDelay = Random.Range(Config.MinInterval, Config.MaxInterval) * (1f - Config.MaxIntervalReduction * disadvantage);
         Debug.Log($"Next delay is {nextDelay}");
         return nextDelay;
     }

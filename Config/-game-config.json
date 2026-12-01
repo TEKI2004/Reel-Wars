@@ -14,7 +14,7 @@
       "penaltyPerTier": 55
     },
     "popularity": {
-      "startingPoints": 80,
+      "startingPoints": 0,
       "maxTier": 4,
       "baseLimit": 16,
       "linearLimitGrowth": 25,
@@ -24,6 +24,15 @@
       "duration": 5.0,
       "moveSpeedMultiplier": 1.5,
       "attackSpeedMultiplier": 1.5
+    },
+    "simonQTE": {
+      "minInterval": 10.0,
+      "maxInterval": 25.0,
+      "maxIntervalReduction": 0.8,
+      "inputTimeout": 3.0,
+      "baseSequenceLength": 2,
+      "moneyPerStep": 50,
+      "popularityPerStep": 3
     }
   },
   "units": [

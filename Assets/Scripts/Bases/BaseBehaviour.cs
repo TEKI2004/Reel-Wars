@@ -59,10 +59,11 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
         if (appliedDamage <= 0)
             return 0;
 
-        if (health.IsDead)
+        Debug.Log($"{gameObject.name} took {appliedDamage} damage. Current health: {health.CurrentHealth}/{health.MaxHealth}");
+        
+        if (IsDestroyed)
             Debug.Log($"{gameObject.name} has been destroyed.");
 
-        Debug.Log($"{gameObject.name} took {appliedDamage} damage. Current health: {health.CurrentHealth}/{health.MaxHealth}");
 
         return appliedDamage;
     }

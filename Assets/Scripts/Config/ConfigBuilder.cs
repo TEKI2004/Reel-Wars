@@ -52,6 +52,17 @@ public static class ConfigBuilder
             AttackSpeedMultiplier = defaults.OscarSeason.AttackSpeedMultiplier
         };
 
+        stats.SimonQTE = new SimonQTEConfig
+        {
+            MinInterval = defaults.SimonQTE.MinInterval,
+            MaxInterval = defaults.SimonQTE.MaxInterval,
+            MaxIntervalReduction = defaults.SimonQTE.MaxIntervalReduction,
+            InputTimeout = defaults.SimonQTE.InputTimeout,
+            BaseSequenceLength = defaults.SimonQTE.BaseSequenceLength,
+            MoneyPerStep = defaults.SimonQTE.MoneyPerStep,
+            PopularityPerStep = defaults.SimonQTE.PopularityPerStep
+        };
+
         if (overrides == null)
             return stats;
 
@@ -67,6 +78,7 @@ public static class ConfigBuilder
         ApplyRewards(stats.Rewards, overrides.Rewards);
         ApplyPopularity(stats.Popularity, overrides.Popularity);
         ApplyOscarSeason(stats.OscarSeason, overrides.OscarSeason);
+        ApplySimonQTE(stats.SimonQTE, overrides.SimonQTE);
 
         return stats;
     }
@@ -123,6 +135,33 @@ public static class ConfigBuilder
 
         if (overrides.AttackSpeedMultiplier.HasValue)
             target.AttackSpeedMultiplier = overrides.AttackSpeedMultiplier.Value;
+    }
+
+    private static void ApplySimonQTE(SimonQTEConfig target, SimonQTEConfigData overrides)
+    {
+        if (overrides == null)
+            return;
+
+        if (overrides.MinInterval.HasValue)
+            target.MinInterval = overrides.MinInterval.Value;
+
+        if (overrides.MaxInterval.HasValue)
+            target.MaxInterval = overrides.MaxInterval.Value;
+
+        if (overrides.MaxIntervalReduction.HasValue)
+            target.MaxIntervalReduction = overrides.MaxIntervalReduction.Value;
+
+        if (overrides.InputTimeout.HasValue)
+            target.InputTimeout = overrides.InputTimeout.Value;
+
+        if (overrides.BaseSequenceLength.HasValue)
+            target.BaseSequenceLength = overrides.BaseSequenceLength.Value;
+
+        if (overrides.MoneyPerStep.HasValue)
+            target.MoneyPerStep = overrides.MoneyPerStep.Value;
+
+        if (overrides.PopularityPerStep.HasValue)
+            target.PopularityPerStep = overrides.PopularityPerStep.Value;
     }
 
     // ─────────────────────────────────────────────
