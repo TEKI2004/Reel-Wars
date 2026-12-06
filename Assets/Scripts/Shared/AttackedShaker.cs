@@ -7,15 +7,16 @@ public class AttackedShaker : MonoBehaviour
     [SerializeField] private float shakeStrength = 0.06f;
 
     private Coroutine shakeCoroutine;
-
-    private void OnDisable()
-    {
-        shakeCoroutine = null;
-    }
+    private Vector3 originalPosition;
 
     public void Shake()
     {
-        if (shakeCoroutine != null)
+        if (!isActiveAndEnabled || shakeDuration <= 0f)
+            return;
+
+        if (shakeCoroutine == null)
+            originalPosition = transform.localPosition;
+        else
             StopCoroutine(shakeCoroutine);
 
         shakeCoroutine = StartCoroutine(ShakeRoutine());
@@ -23,7 +24,6 @@ public class AttackedShaker : MonoBehaviour
 
     private IEnumerator ShakeRoutine()
     {
-        Vector3 originalPosition = gameObject.transform.localPosition;
         float elapsed = 0f;
 
         while (elapsed < shakeDuration)
@@ -31,13 +31,23 @@ public class AttackedShaker : MonoBehaviour
             float x = Random.Range(-shakeStrength, shakeStrength);
             float y = Random.Range(-shakeStrength, shakeStrength);
 
-            gameObject.transform.localPosition = originalPosition + new Vector3(x, y, 0f);
+            transform.localPosition = originalPosition + new Vector3(x, y, 0f);
 
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        gameObject.transform.localPosition = originalPosition;
+        transform.localPosition = originalPosition;
+        shakeCoroutine = null;
+    }
+
+    private void OnDisable()
+    {
+        if (shakeCoroutine == null)
+            return;
+
+        StopCoroutine(shakeCoroutine);
+        transform.localPosition = originalPosition;
         shakeCoroutine = null;
     }
 }

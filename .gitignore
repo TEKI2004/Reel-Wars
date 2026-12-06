@@ -20,6 +20,9 @@
 # They also could contain extremely sensitive data
 /[Mm]emoryCaptures/
 
+# Unity Profiler captures can get excessive in size.
+/[Pp]rofilerCaptures/
+
 # Recordings can get excessive in size
 /[Rr]ecordings/
 

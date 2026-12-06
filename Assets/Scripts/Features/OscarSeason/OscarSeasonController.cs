@@ -64,7 +64,7 @@ public class OscarSeasonController : MonoBehaviour
     private IEnumerator OscarSeasonRoutine()
     {
         state = OscarSeasonState.Intro;
-        Popularity.SetGainEnabled(false);
+        Popularity.CanGainPoints = false;
         popularityMeters.SetOscarStatus(playerBase.OwnerId, true);
 
         yield return oscarView.PlayIntro();
@@ -84,7 +84,7 @@ public class OscarSeasonController : MonoBehaviour
         yield return oscarView.PlayOutro();
 
         Popularity.ResetAfterOscarSeason();
-        Popularity.SetGainEnabled(true);
+        Popularity.CanGainPoints = true;
         popularityMeters.SetOscarStatus(playerBase.OwnerId, false);
 
         state = OscarSeasonState.Idle;

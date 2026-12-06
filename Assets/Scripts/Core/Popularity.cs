@@ -8,7 +8,7 @@ public class Popularity
 
     public int CurrentPoints { get; private set; }
     public int CurrentTier { get; private set; }
-    public bool CanGainPoints { get; private set; }
+    public bool CanGainPoints { get; set; }
 
     private PopularityConfig Config => GameManager.Instance.Config.Popularity;
 
@@ -33,11 +33,6 @@ public class Popularity
         OnPointsChanged?.Invoke(CurrentPoints);
 
         return appliedPoints;
-    }
-
-    public void SetGainEnabled(bool enabled)
-    {
-        CanGainPoints = enabled;
     }
 
     public void ResetAfterOscarSeason()

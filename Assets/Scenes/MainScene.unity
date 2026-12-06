@@ -9564,7 +9564,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.026176924, y: -0, z: -0, w: 0.99965733}
   m_LocalPosition: {x: 0, y: 11.15, z: -4}
-  m_LocalScale: {x: 4.36, y: 4.36, z: 4.36}
+  m_LocalScale: {x: 4.5, y: 4.5, z: 4.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 997939374}
@@ -9622,12 +9622,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b6d18a698edc424a9fc39d681f5676f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimonQTEController
-  minInterval: 1
-  maxInterval: 5
-  maxIntervalReduction: 0.8
-  inputTimeout: 3
-  moneyPerStep: 50
-  popularityPerStep: 3
 --- !u!1 &1853673334
 GameObject:
   m_ObjectHideFlags: 0
@@ -10649,6 +10643,14 @@ PrefabInstance:
       propertyPath: m_RenderingLayerMask
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: -7154228873005756389, guid: 32dd4d5a454d12447a80ce6324febb21, type: 3}
+      propertyPath: m_Icon
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -7154228873005756389, guid: 32dd4d5a454d12447a80ce6324febb21, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -7044176838120087804, guid: 32dd4d5a454d12447a80ce6324febb21, type: 3}
       propertyPath: m_RenderingLayerMask
       value: 5
@@ -10692,6 +10694,10 @@ PrefabInstance:
     - target: {fileID: -2124652576992784303, guid: 32dd4d5a454d12447a80ce6324febb21, type: 3}
       propertyPath: m_RenderingLayerMask
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -1638203291405733505, guid: 32dd4d5a454d12447a80ce6324febb21, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1460966238234522981, guid: 32dd4d5a454d12447a80ce6324febb21, type: 3}
       propertyPath: m_RenderingLayerMask

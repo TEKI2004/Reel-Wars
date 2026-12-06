@@ -1,5 +1,11 @@
 using UnityEngine;
 
+public enum FacingDirection
+{
+    Left,
+    Right
+}
+
 [RequireComponent(typeof(BasePresentation))]
 public class BaseBehaviour : MonoBehaviour, IAttackable
 {
@@ -121,7 +127,7 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
         return unit;
     }
 
-    public bool IsSpawnAreaBlocked()
+    private bool IsSpawnAreaBlocked()
     {
         Collider[] hits = Physics.OverlapBox(
             spawnArea.bounds.center,

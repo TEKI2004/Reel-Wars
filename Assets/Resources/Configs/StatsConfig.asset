@@ -22,7 +22,7 @@ MonoBehaviour:
     CostMultiplier: 1.5
   SpamPenaltyPerTier: 50
   Popularity:
-    StartingPoints: 85
+    StartingPoints: 0
     MaxTier: 3
     BaseLimit: 44
     LinearLimitGrowth: 40
@@ -32,8 +32,8 @@ MonoBehaviour:
     MoveSpeedMultiplier: 1.5
     AttackSpeedMultiplier: 1.5
   SimonQTE:
-    MinInterval: 2
-    MaxInterval: 5
+    MinInterval: 35
+    MaxInterval: 45
     MaxIntervalReduction: 0.8
     InputTimeout: 3
     BaseSequenceLength: 2

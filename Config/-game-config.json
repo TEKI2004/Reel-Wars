@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "stats": {
     "baseHealth": 1000,
-    "startingMoney": 1500,
+    "startingMoney": 150,
     "startingGenreId": "black-white",
     "rewards": {
       "meleeDeathPoints": 6,
       "rangedDeathPoints": 8,
       "heavyDeathPoints": 16,
-      "costMultiplier": 1.5
+      "costMultiplier": 1.2
     },
     "spamPunishment": {
-      "penaltyPerTier": 55
+      "penaltyPerTier": 50
     },
     "popularity": {
       "startingPoints": 0,
-      "maxTier": 4,
+      "maxTier": 3,
       "baseLimit": 16,
       "linearLimitGrowth": 25,
       "quadraticLimitGrowth": 1
@@ -26,8 +26,8 @@
       "attackSpeedMultiplier": 1.5
     },
     "simonQTE": {
-      "minInterval": 10.0,
-      "maxInterval": 25.0,
+      "minInterval": 25.0,
+      "maxInterval": 35.0,
       "maxIntervalReduction": 0.8,
       "inputTimeout": 3.0,
       "baseSequenceLength": 2,
@@ -38,7 +38,7 @@
   "units": [
     {
       "id": "chaplin",
-      "cost": 55,
+      "cost": 50,
       "damage": 20,
       "maxHealth": 100,
       "attackRange": 1.0,
@@ -47,7 +47,7 @@
     },
     {
       "id": "cameraman",
-      "cost": 80,
+      "cost": 75,
       "damage": 30,
       "maxHealth": 80,
       "attackRange": 5.0,
@@ -56,7 +56,7 @@
     },
     {
       "id": "king-kong",
-      "cost": 205,
+      "cost": 200,
       "damage": 50,
       "maxHealth": 250,
       "attackRange": 1.2,

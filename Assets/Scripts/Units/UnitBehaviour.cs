@@ -2,12 +2,6 @@ using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 
-public enum FacingDirection
-{
-    Left,
-    Right
-}
-
 [RequireComponent(typeof(UnitPresentation))]
 public class UnitBehaviour : MonoBehaviour, IAttackableObserver
 {
@@ -97,8 +91,8 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
 
     private void MoveForward()
     {
-        //float moveSpeed = unitType.MoveSpeed * oscarSeason.MoveSpeedMultiplier;
-        transform.Translate(unitType.MoveSpeed * Time.deltaTime * Vector3.right);
+        float moveSpeed = unitType.MoveSpeed * oscarSeason.MoveSpeedMultiplier;
+        transform.Translate(moveSpeed * Time.deltaTime * Vector3.right);
     }
 
     private void Attack(IAttackable target)
