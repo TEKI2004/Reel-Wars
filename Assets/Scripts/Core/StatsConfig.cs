@@ -19,6 +19,7 @@ public class StatsConfig : ScriptableObject
     [BoxGroup("Top/Starting Money")]
     [HideLabel]
     [MinValue(0)]
+    [SuffixLabel("M $", Overlay = true)]
     public int StartingMoney;
 
 
@@ -49,6 +50,7 @@ public class StatsConfig : ScriptableObject
     [BoxGroup("Spam Punishment")]
     [MinValue(0)]
     [LabelText("Penalty Per Tier")]
+    [SuffixLabel("M $", Overlay = true)]
     public int SpamPenaltyPerTier;
 
 

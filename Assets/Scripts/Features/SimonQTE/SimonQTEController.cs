@@ -23,6 +23,7 @@ public class SimonQTEController : MonoBehaviour
         public int PendingInputCount;
 
         public Action<InputAction.CallbackContext> InputCallback;
+        public Action<SimonDirection> PointerPressedCallback;
         public Action PauseAction;
         public Action<GenreNode> GenreChangedAction;
         public Action<int> SuccessAction;
@@ -128,6 +129,9 @@ public class SimonQTEController : MonoBehaviour
 
         side.Session.SetPaused(side.Player.IsGenreChoiceActive);
 
+        side.PointerPressedCallback = direction => CaptureInput(side, direction);
+        side.Session.OnDirectionPressed += side.PointerPressedCallback;
+
         return side;
     }
 
@@ -147,6 +151,8 @@ public class SimonQTEController : MonoBehaviour
     {
         if (!isActiveAndEnabled || side.Player.IsGenreChoiceActive || !side.Session.IsAwaitingInput)
             return;
+
+        side.Session.RegisterInputPress(direction);
 
         if (side.PendingInputCount == 0)
         {
@@ -183,13 +189,19 @@ public class SimonQTEController : MonoBehaviour
 
         side.Session.Tick(deltaTime);
 
-        if (!wasAwaitingInput || !side.Session.IsAwaitingInput)
+        if (wasAwaitingInput && side.Session.IsAwaitingInput)
+        {
+            if (inputCount > 1)
+                side.Session.RejectInput();
+            else if (inputCount == 1)
+                side.Session.SubmitInput(direction);
+        }
+
+        if (!side.Session.IsAwaitingInput)
             return;
 
-        if (inputCount > 1)
-            side.Session.RejectInput();
-        else if (inputCount == 1)
-            side.Session.SubmitInput(direction);
+        for (int i = 0; i < side.Actions.Length; i++)
+            side.Session.UpdateInputLight(Directions[i], side.Actions[i].IsPressed());
     }
 
     private void HandleSuccess(PlayerSide side, int sequenceLength)
@@ -235,6 +247,7 @@ public class SimonQTEController : MonoBehaviour
         side.Player.OnGenreChanged -= side.GenreChangedAction;
         side.Session.OnSucceeded -= side.SuccessAction;
         side.Session.OnFinished -= side.FinishedAction;
+        side.Session.OnDirectionPressed -= side.PointerPressedCallback;
 
         side.Session.Cancel();
     }

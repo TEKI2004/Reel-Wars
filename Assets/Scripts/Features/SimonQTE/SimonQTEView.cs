@@ -30,9 +30,29 @@ public sealed class SimonQTEView
 
     private readonly VisualElement board;
     private readonly Dictionary<SimonDirection, SimonSegment> segments;
+    private readonly bool[] activeHolds = new bool[4];
     private readonly SimonTimerRing timerRing;
 
     private IVisualElementScheduledItem scaleAnimation;
+    private bool pointerEventsBound;
+    private SimonSegment pressedSegment;
+    private int pressedPointerId = -1;
+
+    public event Action<SimonDirection> OnPressed;
+
+    public bool IsMousePressed(SimonDirection direction) =>
+        pressedSegment != null && pressedSegment.userData is SimonDirection heldDirection && heldDirection == direction;
+
+    public void RegisterInputPress(SimonDirection direction)
+    {
+        activeHolds[(int)direction] = true;
+    }
+
+    public void UpdateInputLight(SimonDirection direction, bool keyboardHeld)
+    {
+        bool isHeld = keyboardHeld || IsMousePressed(direction);
+        SetDirectionLit(direction, activeHolds[(int)direction] && isHeld);
+    }
 
     public SimonQTEView(VisualElement root, string side)
     {
@@ -54,6 +74,7 @@ public sealed class SimonQTEView
 
     public void Show(Action onCompleted)
     {
+        BindPointerEvents();
         ResetVisuals();
         board.style.display = DisplayStyle.Flex;
 
@@ -62,6 +83,7 @@ public sealed class SimonQTEView
 
     public void Hide(Action onCompleted)
     {
+        UnbindPointerEvents();
         AnimateScale(1f, BounceScale, OutroBounceDuration, () =>
         {
             AnimateScale(BounceScale, 0f, OutroShrinkDuration, () =>
@@ -100,6 +122,8 @@ public sealed class SimonQTEView
 
     public void ResetVisuals()
     {
+        Array.Clear(activeHolds, 0, activeHolds.Length);
+
         foreach (SimonSegment segment in segments.Values)
             segment.SetLit(false);
 
@@ -137,5 +161,90 @@ public sealed class SimonQTEView
     private SimonSegment GetSegment(string name)
     {
         return board.Q<SimonSegment>(name) ?? throw new InvalidOperationException($"Simon segment '{name}' was not found.");
+    }
+
+    private void BindPointerEvents()
+    {
+        if (pointerEventsBound)
+            return;
+
+        foreach (var (direction, segment) in segments)
+        {
+            segment.userData = direction;
+            segment.RegisterCallback<PointerDownEvent>(HandlePointerDown);
+            segment.RegisterCallback<PointerUpEvent>(HandlePointerUp);
+            segment.RegisterCallback<PointerCancelEvent>(HandlePointerCancel);
+            segment.RegisterCallback<PointerCaptureOutEvent>(HandlePointerCaptureOut);
+        }
+
+        pointerEventsBound = true;
+    }
+
+    private void UnbindPointerEvents()
+    {
+        ReleaseMousePress();
+
+        if (!pointerEventsBound)
+            return;
+
+        foreach (SimonSegment segment in segments.Values)
+        {
+            segment.UnregisterCallback<PointerDownEvent>(HandlePointerDown);
+            segment.UnregisterCallback<PointerUpEvent>(HandlePointerUp);
+            segment.UnregisterCallback<PointerCancelEvent>(HandlePointerCancel);
+            segment.UnregisterCallback<PointerCaptureOutEvent>(HandlePointerCaptureOut);
+        }
+
+        pointerEventsBound = false;
+    }
+
+    private void HandlePointerDown(PointerDownEvent evt)
+    {
+        if (evt.button != 0 || pressedSegment != null || evt.currentTarget is not SimonSegment segment)
+            return;
+
+        pressedSegment = segment;
+        pressedPointerId = evt.pointerId;
+
+        segment.CapturePointer(evt.pointerId);
+
+        OnPressed?.Invoke((SimonDirection)segment.userData);
+        evt.StopPropagation();
+    }
+
+    private void HandlePointerUp(PointerUpEvent evt)
+    {
+        if (evt.pointerId != pressedPointerId || evt.button != 0)
+            return;
+
+        ReleaseMousePress();
+        evt.StopPropagation();
+    }
+
+    private void HandlePointerCancel(PointerCancelEvent evt)
+    {
+        if (evt.pointerId == pressedPointerId)
+            ReleaseMousePress();
+    }
+
+    private void HandlePointerCaptureOut(PointerCaptureOutEvent evt)
+    {
+        if (evt.pointerId != pressedPointerId || evt.currentTarget != pressedSegment)
+            return;
+
+        pressedSegment = null;
+        pressedPointerId = -1;
+    }
+
+    private void ReleaseMousePress()
+    {
+        SimonSegment segment = pressedSegment;
+        int pointerId = pressedPointerId;
+
+        pressedSegment = null;
+        pressedPointerId = -1;
+
+        if (segment != null && segment.HasPointerCapture(pointerId))
+            segment.ReleasePointer(pointerId);
     }
 }

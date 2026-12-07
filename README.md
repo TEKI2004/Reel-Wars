@@ -362,3 +362,8 @@ GenreChoiceUI
 - `AttackRange`
 - `AttackCooldown`
 - `MoveSpeed`
+
+## Felhasznált 3D modellek
+
+A modellek készítőit, forrásait és licenceit az
+[ASSET_CREDITS.md](ASSET_CREDITS.md) jegyzék tartalmazza.

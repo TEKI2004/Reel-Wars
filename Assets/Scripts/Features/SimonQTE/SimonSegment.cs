@@ -36,7 +36,7 @@ public partial class SimonSegment : VisualElement
 
     public SimonSegment()
     {
-        pickingMode = PickingMode.Ignore;
+        pickingMode = PickingMode.Position;
 
         VisualElement inactiveFace = new() { pickingMode = PickingMode.Ignore };
         inactiveFace.AddToClassList("simon-segment-base");
@@ -64,6 +64,30 @@ public partial class SimonSegment : VisualElement
 
         isLit = active;
         EnableInClassList("simon-lit", active);
+    }
+
+    public override bool ContainsPoint(Vector2 localPoint)
+    {
+        Rect rect = contentRect;
+        float size = Mathf.Min(rect.width, rect.height);
+
+        if (size <= 0f)
+            return false;
+
+        Vector2 offset = localPoint - rect.center;
+        float radius = offset.magnitude;
+
+        float innerRadius = size * 0.27f;
+        float outerRadius = size * 0.47f;
+
+        if (radius < innerRadius || radius > outerRadius)
+            return false;
+
+        float sideInset = size * 0.03f;
+        float angle = Mathf.Atan2(Mathf.Abs(offset.y), offset.x) * Mathf.Rad2Deg;
+        float maxAngle = 45f - Mathf.Asin(sideInset / radius) * Mathf.Rad2Deg;
+
+        return angle <= maxAngle;
     }
 
     private VisualElement CreateLayer(string className, float whiteness)

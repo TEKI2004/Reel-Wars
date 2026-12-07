@@ -31,7 +31,6 @@ public sealed class SimonQTESession
     private readonly float inputTimeout;
 
     private SimonDirection[] sequence = Array.Empty<SimonDirection>();
-    private SimonDirection? litInputDirection;
 
     private SessionState state;
     private float stateTime;
@@ -45,6 +44,8 @@ public sealed class SimonQTESession
     public bool IsActive => state != SessionState.Idle;
     public bool IsAwaitingInput => !isPaused && state == SessionState.AwaitingInput;
 
+    public event Action<SimonDirection> OnDirectionPressed;
+
     public event Action<int> OnSucceeded;
     public event Action OnFinished;
 
@@ -55,6 +56,24 @@ public sealed class SimonQTESession
 
         this.view = view;
         this.inputTimeout = inputTimeout;
+        view.OnPressed += HandlePointerPressed;
+    }
+
+    private void HandlePointerPressed(SimonDirection direction)
+    {
+        if (IsAwaitingInput)
+            OnDirectionPressed?.Invoke(direction);
+    }
+
+    public void RegisterInputPress(SimonDirection direction)
+    {
+        if (IsAwaitingInput)
+            view.RegisterInputPress(direction);
+    }
+    public void UpdateInputLight(SimonDirection direction, bool keyboardHeld)
+    {
+        if (IsAwaitingInput)
+            view.UpdateInputLight(direction, keyboardHeld);
     }
 
     public void Begin(int sequenceLength)
@@ -142,19 +161,11 @@ public sealed class SimonQTESession
 
         if (direction != sequence[inputIndex])
         {
-            FailAttempt();
-            litInputDirection = direction;
-            view.SetDirectionLit(direction, true);
+            FailAttempt(direction);
             return;
         }
 
-        if (litInputDirection.HasValue)
-            view.SetDirectionLit(litInputDirection.Value, false);
-
         view.SetIconState(SimonIconState.Idle);
-        view.SetDirectionLit(direction, true);
-
-        litInputDirection = direction;
         inputIndex++;
 
         if (inputIndex >= sequence.Length)
@@ -177,7 +188,14 @@ public sealed class SimonQTESession
         isPaused = paused;
 
         if (paused)
+        {
+            if (state == SessionState.AwaitingInput)
+            {
+                view.ResetVisuals();
+            }
+
             return;
+        }
 
         switch (state)
         {
@@ -196,7 +214,6 @@ public sealed class SimonQTESession
         stateTime = 0f;
 
         sequence = Array.Empty<SimonDirection>();
-        litInputDirection = null;
 
         view.HideImmediately();
     }
@@ -208,7 +225,6 @@ public sealed class SimonQTESession
 
         playbackIndex = 0;
         inputIndex = 0;
-        litInputDirection = null;
 
         view.SetTimerProgress(0f);
         view.ResetVisuals();
@@ -256,12 +272,6 @@ public sealed class SimonQTESession
             return;
         }
 
-        if (litInputDirection.HasValue && stateTime >= StepFlashDuration)
-        {
-            view.SetDirectionLit(litInputDirection.Value, false);
-            litInputDirection = null;
-        }
-
         float warningInterval = inputTimeout / 3f;
         float warningDuration = Mathf.Min(WarningFlashDuration, warningInterval * 0.5f);
 
@@ -271,30 +281,29 @@ public sealed class SimonQTESession
         view.SetIconState(firstWarning || secondWarning ? SimonIconState.Warning : SimonIconState.Idle);
     }
 
-    private void FailAttempt()
+    private void FailAttempt(SimonDirection? direction = null)
     {
         failedAttempts++;
-        StartResult(false);
+        StartResult(false, direction);
     }
 
-    private void StartResult(bool success)
+    private void StartResult(bool success, SimonDirection? failedDirection = null)
     {
         state = success ? SessionState.ShowingSuccess : SessionState.ShowingFailure;
         stateTime = 0f;
-        litInputDirection = null;
 
         view.ResetVisuals();
-        ShowResult();
+        ShowResult(failedDirection);
     }
 
-    private void ShowResult()
+    private void ShowResult(SimonDirection? failedDirection)
     {
         if (state == SessionState.ShowingFailure)
         {
             view.SetIconState(failedAttempts < MaxAttempts ? SimonIconState.Retry : SimonIconState.Error);
 
-            if (litInputDirection.HasValue)
-                view.SetDirectionLit(litInputDirection.Value, true);
+            if (failedDirection.HasValue)
+                view.SetDirectionLit(failedDirection.Value, true);
 
             return;
         }

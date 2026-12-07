@@ -23,13 +23,13 @@
       "moveSpeed": 3.5
     },
     {
-      "id": "freddy",
-      "name": "Freddy",
+      "id": "predator",
+      "name": "Predator",
       "role": "Ranged",
       "model": {
         "height": 1.85,
-        "rotationY": 140,
-        "groundOffset": -0.15
+        "rotationY": -20,
+        "mirrorZ": true
       },
       "cost": 150,
       "damage": 80,
@@ -66,7 +66,7 @@
         "value": 0.8
       },
       "meleeUnitId": "chucky",
-      "rangedUnitId": "freddy",
+      "rangedUnitId": "predator",
       "heavyUnitId": "pennywise",
       "children": ["horror", "horror"]
     }
