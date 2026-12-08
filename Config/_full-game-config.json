@@ -11,14 +11,14 @@
       "costMultiplier": 1.2
     },
     "spamPunishment": {
-      "penaltyPerTier": 50
+      "penaltyPerTier": 25
     },
     "popularity": {
       "startingPoints": 0,
       "maxTier": 3,
-      "baseLimit": 16,
-      "linearLimitGrowth": 25,
-      "quadraticLimitGrowth": 1
+      "baseLimit": 3,
+      "linearLimitGrowth": 90,
+      "quadraticLimitGrowth": 3
     },
     "oscarSeason": {
       "duration": 5.0,
@@ -29,6 +29,7 @@
       "minInterval": 25.0,
       "maxInterval": 35.0,
       "maxIntervalReduction": 0.8,
+      "noUnitsTimeMultiplier": 2,
       "inputTimeout": 3.0,
       "baseSequenceLength": 2,
       "moneyPerStep": 50,
@@ -156,10 +157,10 @@
     {
       "id": "neo",
       "cost": 150,
-      "damage": 30,
+      "damage": 20,
       "maxHealth": 100,
       "attackRange": 3.0,
-      "attackCooldown": 0.2,
+      "attackCooldown": 0.1,
       "moveSpeed": 3.0
     },
     {

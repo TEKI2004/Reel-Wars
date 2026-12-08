@@ -1,5 +1,6 @@
 using Sirenix.OdinInspector;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(UnitPresentation))]
@@ -12,6 +13,7 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
     private UnitPassive passive;
     private UnitHealth health;
     public int MaxHealth => unitType.MaxHealth;
+    public event Action OnDied;
 
     private UnitPresentation presentation;
     internal UnitPresentation Presentation => presentation ??= GetComponent<UnitPresentation>();
@@ -24,6 +26,11 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
     [Title("References")]
     [Required][SerializeField] private BoxCollider attackRangeDetectorCollider;
     [Required][SerializeField] private BoxCollider moveRangeDetectorCollider;
+
+    #if UNITY_EDITOR
+        [ShowInInspector, ReadOnly]
+        private IReadOnlyList<IAttackable> BlockingEntities => Targeting.BlockingEntities;
+    #endif
 
     private Vector3 attackDefaultCenter;
     private Vector3 moveDefaultCenter;
@@ -151,6 +158,7 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
         HandleReward();
         Targeting.HandleOwnerDeath();
 
+        OnDied?.Invoke();
         Destroy(gameObject);
     }
 

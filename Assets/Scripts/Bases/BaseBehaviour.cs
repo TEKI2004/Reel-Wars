@@ -20,6 +20,8 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private LayerMask unitLayer;
     [SerializeField] private SpawnAreaBlocked spawnAreaBlocked;
+    private int aliveUnitCount;
+    public bool NoUnitsLeft { get; private set; }
 
     public Material NeonMaterial => Presentation.NeonMaterial;
     public Vector3 FeedbackPosition => Presentation.FeedbackPosition;
@@ -119,12 +121,21 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
         UnitBehaviour unit = unitObject.GetComponent<UnitBehaviour>();
 
         unit.Initialize(OwnerId, unitType, Player.CurrentGenre.Passive);
+        
+        aliveUnitCount++;
+        NoUnitsLeft = false;
+        unit.OnDied += HandleUnitDied;
         unit.OnDeathRefund += Player.BoxOffice.Add;
 
         if (facingDirection == FacingDirection.Left)
             unit.MirrorVisual();
 
         return unit;
+    }
+    private void HandleUnitDied()
+    {
+        aliveUnitCount--;
+        NoUnitsLeft = aliveUnitCount == 0;
     }
 
     private bool IsSpawnAreaBlocked()

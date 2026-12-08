@@ -57,6 +57,7 @@ public static class ConfigBuilder
             MinInterval = defaults.SimonQTE.MinInterval,
             MaxInterval = defaults.SimonQTE.MaxInterval,
             MaxIntervalReduction = defaults.SimonQTE.MaxIntervalReduction,
+            NoUnitsTimeMultiplier = defaults.SimonQTE.NoUnitsTimeMultiplier,
             InputTimeout = defaults.SimonQTE.InputTimeout,
             BaseSequenceLength = defaults.SimonQTE.BaseSequenceLength,
             MoneyPerStep = defaults.SimonQTE.MoneyPerStep,
@@ -150,6 +151,9 @@ public static class ConfigBuilder
 
         if (overrides.MaxIntervalReduction.HasValue)
             target.MaxIntervalReduction = overrides.MaxIntervalReduction.Value;
+
+        if (overrides.NoUnitsTimeMultiplier.HasValue)
+            target.NoUnitsTimeMultiplier = overrides.NoUnitsTimeMultiplier.Value;
 
         if (overrides.InputTimeout.HasValue)
             target.InputTimeout = overrides.InputTimeout.Value;
@@ -311,7 +315,7 @@ public static class ConfigBuilder
 
         genre.SetRuntimeId(definition.Id);
         genre.GenreName = definition.Name;
-        genre.Passive = genre.Passive = BuildPassive(default, definition.Passive);
+        genre.Passive = BuildPassive(default, definition.Passive);
         genre.Icon = ExternalAssetLoader.LoadSprite(ConfigLoader.GetGenreIconPath(definition.Id));
         genre.Children = new List<GenreNode>();
         genre.name = $"{genre.GenreName} (Runtime)";

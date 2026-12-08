@@ -37,6 +37,14 @@ public class MoveRangeDetector : MonoBehaviour
         if (entity == null)
             return false;
 
+        if (entity is UnitBehaviour otherUnit &&
+            otherUnit.OwnerId == ownerUnit.OwnerId &&
+            otherUnit.UnitId > ownerUnit.UnitId)
+        {
+            Debug.Log($"{ownerUnit.name} ignores blocking from newer friendly unit {otherUnit.name}.");
+            return false;
+        }
+
         return entity is not BaseBehaviour playerBase || playerBase.OwnerId != ownerUnit.OwnerId;
     }
 }

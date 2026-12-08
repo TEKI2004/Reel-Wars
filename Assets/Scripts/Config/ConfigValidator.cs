@@ -145,11 +145,13 @@ public static class ConfigValidator
         float minInterval = overrides.MinInterval ?? defaults.MinInterval;
         float maxInterval = overrides.MaxInterval ?? defaults.MaxInterval;
         float maxIntervalReduction = overrides.MaxIntervalReduction ?? defaults.MaxIntervalReduction;
+        float multiplier = overrides.NoUnitsTimeMultiplier ?? defaults.NoUnitsTimeMultiplier;
         float inputTimeout = overrides.InputTimeout ?? defaults.InputTimeout;
 
         ValidateRange(minInterval, 0.1f, float.MaxValue, "Stats.SimonQTE.MinInterval must be finite and at least 0.1.", errors);
         ValidateRange(maxInterval, 0.1f, float.MaxValue, "Stats.SimonQTE.MaxInterval must be finite and at least 0.1.", errors);
         ValidateRange(maxIntervalReduction, 0f, 1f, "Stats.SimonQTE.MaxIntervalReduction must be finite and between 0 and 1.", errors);
+        ValidateRange(multiplier, 1f, float.MaxValue, "Stats.SimonQTE.NoUnitsTimeMultiplier must be at least 1.", errors);
         ValidateRange(inputTimeout, 0.1f, float.MaxValue, "Stats.SimonQTE.InputTimeout must be finite and at least 0.1.", errors);
 
         if (minInterval > maxInterval)

@@ -102,6 +102,7 @@ public class SimonQTEConfigData
     public float? MinInterval { get; set; }
     public float? MaxInterval { get; set; }
     public float? MaxIntervalReduction { get; set; }
+    public float? NoUnitsTimeMultiplier { get; set; }
     public float? InputTimeout { get; set; }
 
     public int? BaseSequenceLength { get; set; }

@@ -177,7 +177,7 @@ public class SimonQTEController : MonoBehaviour
 
         if (!side.Session.IsActive)
         {
-            side.RemainingDelay -= deltaTime;
+            side.RemainingDelay -= deltaTime * (side.Base.NoUnitsLeft ? Config.NoUnitsTimeMultiplier : 1f);
 
             if (side.RemainingDelay <= 0f)
                 side.Session.Begin(Config.BaseSequenceLength + side.Player.Popularity.CurrentTier);

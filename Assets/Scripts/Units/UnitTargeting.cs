@@ -8,6 +8,7 @@ public sealed class UnitTargeting
 
     private readonly List<IAttackable> enemiesInRange = new();
     private readonly List<IAttackable> blockingEntitiesInRange = new();
+    public IReadOnlyList<IAttackable> BlockingEntities => blockingEntitiesInRange;
 
     private readonly HashSet<IAttackableObserver> observers = new();
     private readonly HashSet<IAttackableObserver> observedTargets = new();

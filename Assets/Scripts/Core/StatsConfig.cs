@@ -237,37 +237,52 @@ public class SimonQTEConfig
     [LabelText("Min")]
     [LabelWidth(35)]
     [SuffixLabel("s", Overlay = true)]
-    [MinValue(0.1f)] public float MinInterval;
+    [MinValue(0.1f)] 
+    public float MinInterval;
 
     [BoxGroup("Columns/Left/Interval")]
     [LabelText("Max")]
     [LabelWidth(35)]
     [SuffixLabel("s", Overlay = true)]
-    [MinValue(0.1f)] public float MaxInterval;
+    [MinValue(0.1f)] 
+    public float MaxInterval;
 
     [BoxGroup("Columns/Left/Max Interval Reduction")]
-    [HideLabel][Range(0f, 1f)] public float MaxIntervalReduction;
+    [HideLabel]
+    [Range(0f, 1f)] 
+    public float MaxIntervalReduction;
+
+    [BoxGroup("Columns/Left/No Units Boost")]
+    [LabelText("Time Multiplier")]
+    [LabelWidth(105)]
+    [SuffixLabel("×", Overlay = true)]
+    [MinValue(1f)]
+    public float NoUnitsTimeMultiplier = 2f;
 
     [VerticalGroup("Columns/Right")]
     [BoxGroup("Columns/Right/Sequence")]
     [LabelText("Timeout")]
     [LabelWidth(75)]
     [SuffixLabel("s", Overlay = true)]
-    [MinValue(0.1f)] public float InputTimeout;
+    [MinValue(0.1f)] 
+    public float InputTimeout;
 
     [BoxGroup("Columns/Right/Sequence")]
     [LabelText("Base Length")]
     [LabelWidth(75)]
-    [MinValue(0)] public int BaseSequenceLength;
+    [MinValue(0)] 
+    public int BaseSequenceLength;
 
     [BoxGroup("Columns/Right/Rewards per Step")]
     [LabelText("Money")]
     [LabelWidth(75)]
     [SuffixLabel("M $", Overlay = true)]
-    [MinValue(0)] public int MoneyPerStep;
+    [MinValue(0)] 
+    public int MoneyPerStep;
 
     [BoxGroup("Columns/Right/Rewards per Step")]
     [LabelText("Popularity")]
     [LabelWidth(75)]
-    [MinValue(0)] public int PopularityPerStep;
+    [MinValue(0)] 
+    public int PopularityPerStep;
 }

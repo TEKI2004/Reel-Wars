@@ -3,7 +3,6 @@ using UnityEngine;
 
 public abstract class HealthPresentation : MonoBehaviour
 {
-    [Title("Health Feedback")]
     [Required][SerializeField] protected AttackedShaker shaker;
     [Required][SerializeField] protected FloatingTag floatingTagPrefab;
 

@@ -71,6 +71,7 @@ public class UnitType : ScriptableObject
     [MinValue(0f)]
     [LabelWidth(85)]
     [LabelText("Move Speed")]
+    [SuffixLabel("m/s", Overlay = true)]
     public float MoveSpeed;
 
 
@@ -92,6 +93,7 @@ public class UnitType : ScriptableObject
     [MinValue(0f)]
     [LabelWidth(85)]
     [LabelText("Range")]
+    [SuffixLabel("m", Overlay = true)]
     public float AttackRange;
 
     [BoxGroup("Stats/Attack")]

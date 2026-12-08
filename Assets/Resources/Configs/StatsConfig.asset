@@ -20,21 +20,22 @@ MonoBehaviour:
     RangedDeathPoints: 7
     HeavyDeathPoints: 15
     CostMultiplier: 1.2
-  SpamPenaltyPerTier: 50
+  SpamPenaltyPerTier: 25
   Popularity:
     StartingPoints: 0
     MaxTier: 3
-    BaseLimit: 44
-    LinearLimitGrowth: 40
-    QuadraticLimitGrowth: 4
+    BaseLimit: 3
+    LinearLimitGrowth: 90
+    QuadraticLimitGrowth: 3
   OscarSeason:
     Duration: 10
     MoveSpeedMultiplier: 1.5
     AttackSpeedMultiplier: 1.5
   SimonQTE:
-    MinInterval: 35
+    MinInterval: 30
     MaxInterval: 45
     MaxIntervalReduction: 0.8
+    NoUnitsTimeMultiplier: 2
     InputTimeout: 3
     BaseSequenceLength: 2
     MoneyPerStep: 50

@@ -19,7 +19,7 @@ MonoBehaviour:
   UnitPrefab: {fileID: 187218633972683070, guid: 2cef8d5b2db2b55408c67a86ec1b1c17, type: 3}
   Cost: 150
   MoveSpeed: 3
-  Damage: 30
+  Damage: 20
   MaxHealth: 100
   AttackRange: 3
-  AttackCooldown: 0.2
+  AttackCooldown: 0.1
