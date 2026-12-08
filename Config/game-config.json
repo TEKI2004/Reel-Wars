@@ -15,19 +15,19 @@
     },
     "popularity": {
       "startingPoints": 0,
-      "maxTier": 3,
+      "maxTier": 4,
       "baseLimit": 3,
       "linearLimitGrowth": 90,
       "quadraticLimitGrowth": 3
     },
     "oscarSeason": {
-      "duration": 5.0,
+      "duration": 10.0,
       "moveSpeedMultiplier": 1.5,
       "attackSpeedMultiplier": 1.5
     },
     "simonQTE": {
-      "minInterval": 25.0,
-      "maxInterval": 35.0,
+      "minInterval": 30.0,
+      "maxInterval": 45.0,
       "maxIntervalReduction": 0.8,
       "noUnitsTimeMultiplier": 2,
       "inputTimeout": 3.0,
@@ -227,21 +227,6 @@
       "moveSpeed": 2.5
     },
     {
-      "id": "chucky",
-      "name": "Chucky",
-      "role": "Melee",
-      "model": {
-        "height": 1.2,
-        "groundOffset": -0.05
-      },
-      "cost": 100,
-      "damage": 60,
-      "maxHealth": 100,
-      "attackRange": 1.0,
-      "attackCooldown": 0.8,
-      "moveSpeed": 3.5
-    },
-    {
       "id": "ghostface",
       "name": "Ghostface",
       "role": "Ranged",
@@ -273,6 +258,21 @@
       "attackRange": 1.5,
       "attackCooldown": 1.5,
       "moveSpeed": 2.5
+    },
+    {
+      "id": "chucky",
+      "name": "Chucky",
+      "role": "Melee",
+      "model": {
+        "height": 1.2,
+        "groundOffset": -0.05
+      },
+      "cost": 100,
+      "damage": 60,
+      "maxHealth": 100,
+      "attackRange": 1.0,
+      "attackCooldown": 0.8,
+      "moveSpeed": 3.5
     }
   ],
   "genres": [

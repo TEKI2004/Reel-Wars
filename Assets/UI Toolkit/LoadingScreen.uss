@@ -1,0 +1,37 @@
+.loading-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    background-color: black;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+}
+
+.loading-logo {
+    width: 750px;
+    height: 750px;
+
+    background-image: url("project://database/Assets/UI%20Toolkit/Images/reel_wars_logo_with_background.png");
+    -unity-background-scale-mode: scale-to-fit;
+
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.loading-logo.visible {
+    opacity: 1;
+}

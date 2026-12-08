@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/LoadingScreen.uss"/>
+    <ui:VisualElement name="LoadingOverlay" class="loading-overlay">
+        <ui:VisualElement name="ReelWarsLogo" class="loading-logo" />
+    </ui:VisualElement>
+</ui:UXML>

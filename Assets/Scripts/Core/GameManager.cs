@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private StatsConfig defaultStatsConfig;
     [SerializeField] private UnitBehaviour unitTemplate;
     [SerializeField] private GameObject gameRuntimeRoot;
+    [SerializeField] private LoadingScreen loadingScreen;
 
     [Header("Names")]
     [SerializeField] private string leftPlayerName = "Player1";
@@ -64,7 +65,11 @@ public class GameManager : MonoBehaviour
     {
         try
         {
-            runtimeConfig = await BuildRuntimeConfigAsync();
+            await loadingScreen.ShowAsync();
+
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            runtimeConfig = await BuildRuntimeConfigAsync(); 
+            Debug.Log($"[Startup] Config loaded: {timer.ElapsedMilliseconds} ms");
 
             leftBase.Initialize(leftPlayerName, FacingDirection.Right);
             rightBase.Initialize(rightPlayerName, FacingDirection.Left);
@@ -73,6 +78,9 @@ public class GameManager : MonoBehaviour
 
             leftBase.Player.Popularity.CheckTierProgression();
             rightBase.Player.Popularity.CheckTierProgression();
+
+            await loadingScreen.HideAsync();
+            Debug.Log($"[Startup] Game ready: {timer.ElapsedMilliseconds} ms");
         }
         catch (Exception exception)
         {
@@ -84,7 +92,7 @@ public class GameManager : MonoBehaviour
 
     private async Task<RuntimeConfig> BuildRuntimeConfigAsync()
     {
-        ConfigLoadResult loadResult = ConfigLoader.Load(out ConfigData configData, out string error);
+        var (loadResult, configData, error) = await ConfigLoader.LoadAsync();
 
         if (loadResult == ConfigLoadResult.Missing)
         {

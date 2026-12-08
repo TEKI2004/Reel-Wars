@@ -67,19 +67,20 @@ public static class ExternalAssetLoader
 
         try
         {
+            var timer = System.Diagnostics.Stopwatch.StartNew();
             byte[] modelBytes = File.ReadAllBytes(modelPath);
-
+            long readMs = timer.ElapsedMilliseconds;
             Uri modelUri = new(Path.GetFullPath(modelPath), UriKind.Absolute);
 
             bool loaded = await gltfImport.Load(modelBytes, modelUri);
-
+            long loadMs = timer.ElapsedMilliseconds;
             if (!loaded)
             {
                 throw new InvalidDataException($"Failed to load GLB model: {modelPath}");
             }
 
             bool instantiated = await gltfImport.InstantiateMainSceneAsync(modelRoot);
-
+            long instantiateMs = timer.ElapsedMilliseconds;
             if (!instantiated)
             {
                 throw new InvalidDataException($"Failed to instantiate GLB model: {modelPath}");
@@ -89,7 +90,7 @@ public static class ExternalAssetLoader
             Bounds modelBounds = NormalizeModel(modelRoot, groundY, modelSettings);
 
             runtimeUnit.Presentation.CalibrateAnchors(modelBounds);
-
+            Debug.Log($"[Startup] {unitId}: Read={readMs}ms, GLB Load={loadMs - readMs}ms, Instantiate={instantiateMs - loadMs}ms, Setup={timer.ElapsedMilliseconds - instantiateMs}ms");
             loadedImports.Add(gltfImport);
 
             return runtimeUnit.gameObject;

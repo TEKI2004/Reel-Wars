@@ -9,13 +9,13 @@
 .left-clapper {
     top: 36px;
     left: 180px;
-    background-image: url("project://database/Assets/UI%20Toolkit/Images/LeftClapper.png?fileID=2800000&guid=b91c236564fb17d4ea97807f658f98a1&type=3#LeftClapper");
+    background-image: url("project://database/Assets/UI%20Toolkit/Images/LeftClapper.png");
 }
 
 .right-clapper {
     top: 36px;
     right: 180px;
-    background-image: url("project://database/Assets/UI%20Toolkit/Images/RightClapper.png?fileID=2800000&guid=04b28352872b1994dbb463af1a9be22a&type=3#RightClapper");
+    background-image: url("project://database/Assets/UI%20Toolkit/Images/RightClapper.png");
 }
 
 .player-name {
