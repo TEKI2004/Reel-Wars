@@ -66,21 +66,14 @@ public class SimonQTEController : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (left == null || right == null)
+        if (left == null || right == null || GameManager.Instance.IsGameOver)
             return;
-
-        if (HasDestroyedBase)
-        {
-            enabled = false;
-            return;
-        }
 
         float deltaTime = Time.deltaTime;
 
         UpdateSide(left, deltaTime);
 
-        if (isActiveAndEnabled)
-            UpdateSide(right, deltaTime);
+        UpdateSide(right, deltaTime);
     }
 
     private void OnDisable()
@@ -149,7 +142,7 @@ public class SimonQTEController : MonoBehaviour
 
     private void CaptureInput(PlayerSide side, SimonDirection direction)
     {
-        if (!isActiveAndEnabled || side.Player.IsGenreChoiceActive || !side.Session.IsAwaitingInput)
+        if (GameManager.Instance.IsGameOver || side.Player.IsGenreChoiceActive || !side.Session.IsAwaitingInput)
             return;
 
         side.Session.RegisterInputPress(direction);
@@ -206,9 +199,8 @@ public class SimonQTEController : MonoBehaviour
 
     private void HandleSuccess(PlayerSide side, int sequenceLength)
     {
-        if (!isActiveAndEnabled || HasDestroyedBase)
+        if (GameManager.Instance.IsGameOver)
         {
-            enabled = false;
             return;
         }
 

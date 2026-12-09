@@ -167,7 +167,7 @@ public class GenreChoiceUI : MonoBehaviour
 
     private void ChooseGenre(ChoiceSide side, GenreNode option, VisualElement selectedIcon)
     {
-        if (option == null) return;
+        if (option == null || GameManager.Instance.IsGameOver) return;
 
         UnbindSide(side);
         StartCoroutine(ChooseGenreRoutine(side, option, selectedIcon));

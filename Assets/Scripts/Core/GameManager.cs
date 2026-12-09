@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UnitBehaviour unitTemplate;
     [SerializeField] private GameObject gameRuntimeRoot;
     [SerializeField] private LoadingScreen loadingScreen;
+    [SerializeField] private bool showLoadingScreen;
 
     [Header("Names")]
     [SerializeField] private string leftPlayerName = "Player1";
@@ -22,6 +23,11 @@ public class GameManager : MonoBehaviour
     [Header("Oscar Season Controllers")]
     [SerializeField] private OscarSeasonController leftOscarSeason;
     [SerializeField] private OscarSeasonController rightOscarSeason;
+
+    private float matchStartTime;
+    public bool IsGameOver { get; private set; }
+    public event Action OnMatchEnded;
+    public event Action<(string WinnerId, float MatchDuration)> OnMatchResultAvailable;
 
     public BaseBehaviour LeftBase => leftBase;
     public BaseBehaviour RightBase => rightBase;
@@ -65,7 +71,10 @@ public class GameManager : MonoBehaviour
     {
         try
         {
-            await loadingScreen.ShowAsync();
+            if (showLoadingScreen)
+                await loadingScreen.ShowAsync();
+            else
+                loadingScreen.gameObject.SetActive(false);
 
             var timer = System.Diagnostics.Stopwatch.StartNew();
             runtimeConfig = await BuildRuntimeConfigAsync(); 
@@ -79,8 +88,11 @@ public class GameManager : MonoBehaviour
             leftBase.Player.Popularity.CheckTierProgression();
             rightBase.Player.Popularity.CheckTierProgression();
 
-            await loadingScreen.HideAsync();
+            if (showLoadingScreen)
+                await loadingScreen.HideAsync();
             Debug.Log($"[Startup] Game ready: {timer.ElapsedMilliseconds} ms");
+
+            matchStartTime = Time.unscaledTime;
         }
         catch (Exception exception)
         {
@@ -146,6 +158,20 @@ public class GameManager : MonoBehaviour
 
         Debug.LogError($"Oscar Season controller not found for owner ID: {ownerId}");
         return null;
+    }
+
+    public void EndMatch(BaseBehaviour defeatedBase)
+    {
+        if (IsGameOver)
+            return;
+
+        IsGameOver = true;
+
+        string winnerId = defeatedBase == leftBase ? rightBase.OwnerId : leftBase.OwnerId;
+        float matchDuration = Time.unscaledTime - matchStartTime;
+
+        OnMatchEnded?.Invoke();
+        OnMatchResultAvailable?.Invoke((winnerId, matchDuration));
     }
 
     private void OnDestroy()

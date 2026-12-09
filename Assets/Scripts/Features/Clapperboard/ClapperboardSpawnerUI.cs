@@ -58,6 +58,8 @@ public class ClapperboardSpawnerUI : MonoBehaviour
 
         UpdateLeftUnitTypes(leftPlayer.CurrentGenre);
         UpdateRightUnitTypes(rightPlayer.CurrentGenre);
+
+        GameManager.Instance.OnMatchEnded += StopInput;
     }
 
     private void OnDisable()
@@ -74,7 +76,12 @@ public class ClapperboardSpawnerUI : MonoBehaviour
         rightPlayer.OnGenreChanged -= UpdateRightUnitTypes;
 
         inputActions?.Gameplay.Disable();
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnMatchEnded -= StopInput;
     }
+
+    private void StopInput() => enabled = false;
 
     private void GetUIComponents()
     {

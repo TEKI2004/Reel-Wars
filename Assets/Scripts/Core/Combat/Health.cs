@@ -25,7 +25,7 @@ public abstract class Health
 
     protected int Heal(int amount)
     {
-        if (IsDead || amount <= 0 || CurrentHealth >= MaxHealth)
+        if (amount <= 0 || IsDead || CurrentHealth >= MaxHealth)
             return 0;
 
         int appliedHealing = Mathf.Min(amount, MaxHealth - CurrentHealth);

@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/EndScreen.uss"/>
+
+    <ui:VisualElement name="EndScreenOverlay" class="end-screen-overlay">
+        <ui:VisualElement class="end-screen-content">
+
+            <ui:VisualElement name="ReelWarsLogo" class="end-screen-logo"/>
+
+            <ui:VisualElement class="credit-block">
+                <ui:Label text="EXECUTIVE PRODUCER" class="credit-role"/>
+
+                <ui:VisualElement class="player-name-row">
+                    <ui:Label name="LeftPlayerName" text="PLAYER 1" class="player-name"/>
+                    <ui:Label name="LeftWinner" text="★ WINNER" class="winner-label"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="credit-block">
+                <ui:Label text="EXECUTIVE PRODUCER" class="credit-role"/>
+
+                <ui:VisualElement class="player-name-row">
+                    <ui:Label name="RightPlayerName" text="PLAYER 2" class="player-name"/>
+                    <ui:Label name="RightWinner" text="★ WINNER" class="winner-label"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="credit-block director-block">
+                <ui:Label text="DIRECTED BY" class="credit-role"/>
+                <ui:Label text="ADAM KISS" class="director-name"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="credit-block running-time-block">
+                <ui:Label text="RUNNING TIME" class="credit-role"/>
+                <ui:Label name="RunningTime" text="00:00" class="running-time"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="the-end-row">
+                <ui:VisualElement class="the-end-line"/>
+                <ui:Label text="THE END" class="the-end-title"/>
+                <ui:VisualElement class="the-end-line"/>
+            </ui:VisualElement>
+
+            <ui:Button name="RematchButton" text="REMATCH" class="rematch-button"/>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

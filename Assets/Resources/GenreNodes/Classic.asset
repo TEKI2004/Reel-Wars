@@ -17,7 +17,7 @@ MonoBehaviour:
   GenreName: Classic
   Passive:
     Type: 7
-    Value: 0.25
+    Value: 0.75
   MeleeUnit: {fileID: 11400000, guid: 3d20b3fef142dff4a89bfafdc9451e68, type: 2}
   RangedUnit: {fileID: 11400000, guid: 4c52a8dccdc397d49b3569b63292dc09, type: 2}
   HeavyUnit: {fileID: 11400000, guid: a2866643e878f664e8e24e52d9bd6a21, type: 2}

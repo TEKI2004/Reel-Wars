@@ -54,12 +54,15 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
 
     private void Update()
     {
+        if (GameManager.Instance.IsGameOver)
+            return;
+
         health?.ApplyRegeneration(Time.deltaTime);
     }
 
     public int TakeDamage(DamageContext context)
     {
-        if (health == null)
+        if (health == null || GameManager.Instance.IsGameOver)
             return 0;
 
         int appliedDamage = health.TakeDamage(context);
@@ -68,9 +71,9 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
             return 0;
 
         Debug.Log($"{gameObject.name} took {appliedDamage} damage. Current health: {health.CurrentHealth}/{health.MaxHealth}");
-        
+
         if (IsDestroyed)
-            Debug.Log($"{gameObject.name} has been destroyed.");
+            GameManager.Instance.EndMatch(this);
 
 
         return appliedDamage;
@@ -78,6 +81,9 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
 
     public void SpawnUnit(UnitType unitType)
     {
+        if (GameManager.Instance.IsGameOver)
+            return;
+
         if (unitType == null)
         {
             Debug.LogError("UnitType is null.");

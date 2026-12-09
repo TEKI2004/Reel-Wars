@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "stats": {
-    "baseHealth": 1000,
+    "baseHealth": 2000,
     "startingMoney": 150,
     "startingGenreId": "black-white",
     "rewards": {
-      "meleeDeathPoints": 6,
-      "rangedDeathPoints": 8,
-      "heavyDeathPoints": 16,
+      "meleeDeathPoints": 5,
+      "rangedDeathPoints": 7,
+      "heavyDeathPoints": 15,
       "costMultiplier": 1.2
     },
     "spamPunishment": {
@@ -15,7 +15,7 @@
     },
     "popularity": {
       "startingPoints": 0,
-      "maxTier": 4,
+      "maxTier": 3,
       "baseLimit": 3,
       "linearLimitGrowth": 90,
       "quadraticLimitGrowth": 3
@@ -290,7 +290,7 @@
       "id": "classic",
       "passive": {
         "type": "DeathRefund",
-        "value": 0.25
+        "value": 0.75
       },
       "meleeUnitId": "zorro",
       "rangedUnitId": "columbo",

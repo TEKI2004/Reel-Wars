@@ -31,7 +31,7 @@ public class Player
 
     private void TryOpenGenreChoice()
     {
-        if (IsGenreChoiceActive)
+        if (GameManager.Instance.IsGameOver || IsGenreChoiceActive)
             return;
 
         if (pendingGenreChoices <= 0)

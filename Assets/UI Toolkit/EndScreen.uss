@@ -1,0 +1,189 @@
+.end-screen-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    background-color: black;
+    align-items: center;
+    justify-content: center;
+
+    display: none;
+    opacity: 0;
+
+    transition-property: opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.end-screen-overlay.shown {
+    display: flex;
+}
+
+.end-screen-overlay.visible {
+    opacity: 1;
+}
+
+
+/* ==== CONTENT ==== */
+
+.end-screen-content {
+    align-items: center;
+    color: white;
+    -unity-font-style: bold;
+}
+
+.end-screen-content Label {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+
+
+/* ==== REEL WARS ==== */
+
+.end-screen-logo {
+    width: 520px;
+    height: 224px;
+
+    margin-bottom: 48px;
+
+    background-image: url("project://database/Assets/UI%20Toolkit/Images/reel_wars_title.png");
+    -unity-background-scale-mode: scale-to-fit;
+    background-repeat: no-repeat;
+}
+
+
+/* ==== CREDITS ==== */
+
+.credit-block {
+    align-items: center;
+    margin-bottom: 36px;
+}
+
+.end-screen-content .credit-role {
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: rgb(170, 170, 170);
+    margin-bottom: 8px;
+}
+
+.player-name-row {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+}
+
+.player-name {
+    font-size: 44px;
+    letter-spacing: 3px;
+}
+
+
+/* ==== WINNER ==== */
+
+.end-screen-content .winner-label {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    bottom: 0;
+
+    margin-left: 24px;
+
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: rgb(196, 147, 63);
+
+    white-space: nowrap;
+
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-out;
+}
+
+.winner-label.visible {
+    opacity: 1;
+}
+
+
+/* ==== DIRECTOR ==== */
+
+.director-block {
+    margin-top: 20px;
+}
+
+.director-name {
+    font-size: 42px;
+    letter-spacing: 3px;
+}
+
+
+/* ==== RUNNING TIME ==== */
+
+.running-time-block {
+    margin-bottom: 0;
+}
+
+.running-time {
+    font-size: 38px;
+    letter-spacing: 4px;
+}
+
+
+/* ==== THE END ==== */
+
+.the-end-row {
+    flex-direction: row;
+    align-items: center;
+
+    margin-top: 64px;
+    margin-bottom: 32px;
+}
+
+.the-end-title {
+    font-size: 72px;
+    letter-spacing: 12px;
+}
+
+.the-end-line {
+    width: 130px;
+    height: 2px;
+
+    margin-left: 30px;
+    margin-right: 30px;
+
+    background-color: rgb(119, 119, 119);
+}
+
+
+/* ==== REMATCH ==== */
+
+.rematch-button {
+    width: 340px;
+    height: 84px;
+
+    font-size: 28px;
+    letter-spacing: 6px;
+    -unity-font-style: bold;
+
+    color: white;
+    background-color: black;
+
+    border-width: 2px;
+    border-color: rgb(204, 204, 204);
+    border-radius: 8px;
+
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+
+.rematch-button:hover {
+    background-color: rgb(30, 30, 30);
+}
+
+.rematch-button:active {
+    background-color: rgb(60, 60, 60);
+}

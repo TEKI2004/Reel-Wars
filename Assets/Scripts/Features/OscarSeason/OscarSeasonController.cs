@@ -43,6 +43,7 @@ public class OscarSeasonController : MonoBehaviour
     private void OnEnable()
     {
         Popularity.OnPointsChanged += HandlePopularityChanged;
+        GameManager.Instance.OnMatchEnded += StopOscarSeason;
 
         HandlePopularityChanged(Popularity.CurrentPoints);
     }
@@ -51,12 +52,17 @@ public class OscarSeasonController : MonoBehaviour
     {
         if (playerBase != null && playerBase.Player != null)
             Popularity.OnPointsChanged -= HandlePopularityChanged;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnMatchEnded -= StopOscarSeason;
     }
 
     private void HandlePopularityChanged(int points)
     {
-        if (state != OscarSeasonState.Idle) return;
-        if (points < PopularityConfig.MaxPoints) return;
+        if (GameManager.Instance.IsGameOver ||
+            state != OscarSeasonState.Idle ||
+            points < PopularityConfig.MaxPoints)
+            return;
 
         StartCoroutine(OscarSeasonRoutine());
     }
@@ -88,6 +94,11 @@ public class OscarSeasonController : MonoBehaviour
         popularityMeters.SetOscarStatus(playerBase.OwnerId, false);
 
         state = OscarSeasonState.Idle;
+    }
+    private void StopOscarSeason()
+    {
+        StopAllCoroutines();
+        timerView.StopAllCoroutines();
     }
 
     [Button(ButtonSizes.Large)]
