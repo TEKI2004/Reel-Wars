@@ -62,12 +62,12 @@ public class MoneySpentTag
 
     private void Animate(Label tag, float startOpacity)
     {
-        float startTime = Time.unscaledTime;
+        float startTime = Time.time;
         IVisualElementScheduledItem animation = null;
 
         animation = tag.schedule.Execute(() =>
         {
-            float elapsed = Time.unscaledTime - startTime;
+            float elapsed = Time.time - startTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
             float movementT = 1f - Mathf.Pow(1f - t, 3f);

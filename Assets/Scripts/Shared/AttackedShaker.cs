@@ -28,6 +28,12 @@ public class AttackedShaker : MonoBehaviour
 
         while (elapsed < shakeDuration)
         {
+            if (Time.deltaTime <= 0f)
+            {
+                yield return null;
+                continue;
+            }
+
             float x = Random.Range(-shakeStrength, shakeStrength);
             float y = Random.Range(-shakeStrength, shakeStrength);
 

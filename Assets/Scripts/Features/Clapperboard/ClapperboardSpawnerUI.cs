@@ -1,5 +1,6 @@
 using GLTFast.Schema;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -116,18 +117,20 @@ public class ClapperboardSpawnerUI : MonoBehaviour
         rightButton3 = root.Q<Button>("RightButton3");
     }
 
+    private IEnumerator FlashRoutine(Button button)
+    {
+        button.AddToClassList("spawn-flash");
+
+        yield return new WaitForSeconds(0.09f);
+
+        button.RemoveFromClassList("spawn-flash");
+    }
+
     private void BindSpawn(Button button, InputAction action, Action spawnAction)
     {
         button.clicked += spawnAction;
 
-        Action flashCallback = async () =>
-        {
-            button.AddToClassList("spawn-flash");
-
-            await System.Threading.Tasks.Task.Delay(90);
-
-            button.RemoveFromClassList("spawn-flash");
-        };
+        Action flashCallback = () => StartCoroutine(FlashRoutine(button));
 
         buttonFlashCallbacks[button] = flashCallback;
         button.clicked += flashCallback;

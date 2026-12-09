@@ -39,8 +39,6 @@ public class SimonQTEController : MonoBehaviour
     private PlayerSide left;
     private PlayerSide right;
 
-    private bool HasDestroyedBase => left.Base == null || right.Base == null || left.Base.IsDestroyed || right.Base.IsDestroyed;
-
     private void Awake()
     {
         inputActions = new GameInputActions();

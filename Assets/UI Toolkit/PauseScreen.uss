@@ -28,7 +28,7 @@
 .pause-title {
     flex-direction: row;
     justify-content: center;
-    margin-bottom: 48px;
+    margin-bottom: 62px;
 }
 
 .pause-letter {
@@ -55,7 +55,7 @@
     -unity-font-style: bold;
 
     color: white;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: rgba(100, 100, 100, 0.05);
 
     border-width: 2px;
     border-color: rgb(204, 204, 204);
@@ -66,11 +66,11 @@
 }
 
 .resume-button:hover {
-    background-color: rgba(0, 0, 0, 0.65);
+    background-color: rgba(100, 100, 100, 0.25);
 }
 
 .resume-button:active {
-    background-color: rgba(0, 0, 0, 0.85);
+    background-color: rgba(100, 100, 100, 0.45);
 }
 
 
@@ -82,5 +82,5 @@
     -unity-text-align: middle-center;
 
     margin: 0;
-    margin-bottom: 40px;
+    margin-top: 10px;
 }

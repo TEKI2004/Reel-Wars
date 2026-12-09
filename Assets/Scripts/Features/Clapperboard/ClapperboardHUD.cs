@@ -105,40 +105,34 @@ public class ClapperboardHUD : MonoBehaviour
         }
     }
 
-    private static IVisualElementScheduledItem FlashElements(IVisualElementScheduledItem currentAnimation, string className, params VisualElement[] elements)
+    private static IVisualElementScheduledItem FlashElements(
+        IVisualElementScheduledItem currentAnimation,
+        string className,
+        params VisualElement[] elements
+    )
     {
         currentAnimation?.Pause();
 
         foreach (VisualElement element in elements)
             element.AddToClassList(className);
 
-        bool active = true;
-        int toggles = 0;
+        const float interval = 0.12f;
+        float startTime = Time.time;
 
         IVisualElementScheduledItem animation = null;
 
         animation = elements[0].schedule.Execute(() =>
         {
-            active = !active;
+            int step = Mathf.FloorToInt((Time.time - startTime) / interval);
+            bool active = step < 4 && step % 2 == 0;
 
             foreach (VisualElement element in elements)
-            {
-                if (active)
-                    element.AddToClassList(className);
-                else
-                    element.RemoveFromClassList(className);
-            }
+                element.EnableInClassList(className, active);
 
-            toggles++;
-
-            if (toggles >= 4)
-            {
-                foreach (VisualElement element in elements)
-                    element.RemoveFromClassList(className);
-
+            if (step >= 4)
                 animation.Pause();
-            }
-        }).StartingIn(120).Every(120);
+
+        }).Every(16);
 
         return animation;
     }

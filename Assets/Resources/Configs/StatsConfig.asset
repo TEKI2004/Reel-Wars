@@ -22,7 +22,7 @@ MonoBehaviour:
     CostMultiplier: 1.2
   SpamPenaltyPerTier: 25
   Popularity:
-    StartingPoints: 0
+    StartingPoints: 100
     MaxTier: 3
     BaseLimit: 3
     LinearLimitGrowth: 90

@@ -102,6 +102,7 @@ public class GenreChoiceUI : MonoBehaviour
         inputActions?.Gameplay.Disable();
     }
 
+    private void OnDestroy() => inputActions?.Dispose();
 
     // ─────────────────────────────────────────────
     // Setup
@@ -182,7 +183,7 @@ public class GenreChoiceUI : MonoBehaviour
 
         VisualElement flyingIcon = CreateFlyingIcon(root, selectedIcon, option);
 
-        selectedIcon.style.visibility = Visibility.Hidden;
+        selectedIcon.style.backgroundImage = StyleKeyword.None;
 
         yield return AnimateScale(side.Frame, 1f, bounceScale, outroBounceDuration);
         yield return AnimateScale(side.Frame, bounceScale, 0f, outroShrinkDuration);
@@ -190,7 +191,7 @@ public class GenreChoiceUI : MonoBehaviour
         side.Frame.style.display = DisplayStyle.None;
         side.Frame.style.scale = new Scale(Vector2.one);
 
-        selectedIcon.style.visibility = Visibility.Visible;
+        selectedIcon.style.backgroundImage = new StyleBackground(option.Icon);
 
         yield return AnimateToHud(root, flyingIcon, side.HudGenreIcon);
 
@@ -273,7 +274,7 @@ public class GenreChoiceUI : MonoBehaviour
 
         while (elapsed < duration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
             float value = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
 

@@ -5,8 +5,8 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class LoadingScreen : MonoBehaviour
 {
-    [SerializeField] private const int MinimumDurationMs = 2000;
-    [SerializeField] private const int FadeDurationMs = 700;
+    private const int MinimumDurationMs = 2000;
+    private const int FadeDurationMs = 700;
 
     private Task minimumDuration;
     private VisualElement overlay;

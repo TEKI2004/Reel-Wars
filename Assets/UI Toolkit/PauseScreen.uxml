@@ -12,8 +12,8 @@
             <ui:Label text="D" class="pause-letter"/>
         </ui:VisualElement>
 
-        <ui:Label text="PRESS ESC OR ENTER" class="pause-hint"/>
-        
         <ui:Button name="ResumeButton" text="RESUME" class="resume-button"/>
+        
+        <ui:Label text="ESC • ENTER • SPACE" class="pause-hint"/>
     </ui:VisualElement>
 </ui:UXML>
