@@ -167,7 +167,7 @@ public class GenreChoiceUI : MonoBehaviour
 
     private void ChooseGenre(ChoiceSide side, GenreNode option, VisualElement selectedIcon)
     {
-        if (option == null || GameManager.Instance.IsGameOver) return;
+        if (option == null || GameManager.Instance.IsGameplayBlocked) return;
 
         UnbindSide(side);
         StartCoroutine(ChooseGenreRoutine(side, option, selectedIcon));
@@ -246,7 +246,7 @@ public class GenreChoiceUI : MonoBehaviour
 
         while (elapsed < flyDuration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / flyDuration);
             float movementT = Mathf.SmoothStep(0f, 1f, t);
 

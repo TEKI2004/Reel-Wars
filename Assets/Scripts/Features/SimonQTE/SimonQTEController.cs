@@ -62,11 +62,13 @@ public class SimonQTEController : MonoBehaviour
         BindInputs(right);
 
         gameplay.Enable();
+
+        game.OnPauseChanged += HandlePauseChanged;
     }
 
     private void LateUpdate()
     {
-        if (left == null || right == null || GameManager.Instance.IsGameOver)
+        if (left == null || right == null || GameManager.Instance.IsGameplayBlocked)
             return;
 
         float deltaTime = Time.deltaTime;
@@ -78,6 +80,9 @@ public class SimonQTEController : MonoBehaviour
 
     private void OnDisable()
     {
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnPauseChanged -= HandlePauseChanged;
+
         ReleaseSide(left);
         ReleaseSide(right);
 
@@ -105,27 +110,29 @@ public class SimonQTEController : MonoBehaviour
             RemainingDelay = Random.Range(Config.MinInterval, Config.MaxInterval)
         };
 
-        side.PauseAction = () =>
-        {
-            side.PendingInputCount = 0;
-            side.Session.SetPaused(true);
-        };
+        BindSideEvents(side);
+        UpdateSessionPause(side, GameManager.Instance.IsPaused);
 
-        side.GenreChangedAction = _ => side.Session.SetPaused(side.Player.IsGenreChoiceActive);
-        side.SuccessAction = sequenceLength => HandleSuccess(side, sequenceLength);
-        side.FinishedAction = () => side.RemainingDelay = CalculateNextDelay(side.Player, side.Opponent);
+        return side;
+    }
+
+    private void BindSideEvents(PlayerSide side)
+    {
+        // Player events
+        side.PauseAction = () => UpdateSessionPause(side, GameManager.Instance.IsPaused);
+        side.GenreChangedAction = _ => UpdateSessionPause(side, GameManager.Instance.IsPaused);
 
         side.Player.OnGenreChoiceAvailable += side.PauseAction;
         side.Player.OnGenreChanged += side.GenreChangedAction;
+
+        // Session events
+        side.SuccessAction = sequenceLength => HandleSuccess(side, sequenceLength);
+        side.FinishedAction = () => side.RemainingDelay = CalculateNextDelay(side.Player, side.Opponent);
+        side.PointerPressedCallback = direction => CaptureInput(side, direction);
+
         side.Session.OnSucceeded += side.SuccessAction;
         side.Session.OnFinished += side.FinishedAction;
-
-        side.Session.SetPaused(side.Player.IsGenreChoiceActive);
-
-        side.PointerPressedCallback = direction => CaptureInput(side, direction);
         side.Session.OnDirectionPressed += side.PointerPressedCallback;
-
-        return side;
     }
 
     private void BindInputs(PlayerSide side)
@@ -142,7 +149,7 @@ public class SimonQTEController : MonoBehaviour
 
     private void CaptureInput(PlayerSide side, SimonDirection direction)
     {
-        if (GameManager.Instance.IsGameOver || side.Player.IsGenreChoiceActive || !side.Session.IsAwaitingInput)
+        if (GameManager.Instance.IsGameplayBlocked || side.Player.IsGenreChoiceActive || !side.Session.IsAwaitingInput)
             return;
 
         side.Session.RegisterInputPress(direction);
@@ -225,6 +232,18 @@ public class SimonQTEController : MonoBehaviour
         float nextDelay = Random.Range(Config.MinInterval, Config.MaxInterval) * (1f - Config.MaxIntervalReduction * disadvantage);
         Debug.Log($"Next delay is {nextDelay}. The disatvantage was {disadvantage}.");
         return nextDelay;
+    }
+
+    private static void UpdateSessionPause(PlayerSide side, bool paused)
+    {
+        side.PendingInputCount = 0;
+        side.Session.SetPaused(paused || side.Player.IsGenreChoiceActive);
+    }
+
+    private void HandlePauseChanged(bool paused)
+    {
+        UpdateSessionPause(left, paused);
+        UpdateSessionPause(right, paused);
     }
 
     private static void ReleaseSide(PlayerSide side)

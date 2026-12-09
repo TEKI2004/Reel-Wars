@@ -132,13 +132,13 @@ public sealed class SimonQTEView
 
     private void AnimateScale(float from, float to, float duration, Action onCompleted)
     {
-        float startTime = Time.unscaledTime;
+        float startTime = Time.time;
 
         SetScale(from);
 
         scaleAnimation = board.schedule.Execute(() =>
         {
-            float t = Mathf.Clamp01((Time.unscaledTime - startTime) / duration);
+            float t = Mathf.Clamp01((Time.time - startTime) / duration);
             float scale = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t));
 
             SetScale(scale);

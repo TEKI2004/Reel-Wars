@@ -63,7 +63,7 @@ public class UnitBehaviour : MonoBehaviour, IAttackableObserver
     // Update is called once per frame
     void Update()
     {
-        if (GameManager.Instance.IsGameOver || health.IsDead)
+        if (GameManager.Instance.IsGameplayBlocked || health.IsDead)
             return;
 
         health?.ApplyRegeneration(Time.deltaTime);

@@ -54,7 +54,7 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
 
     private void Update()
     {
-        if (GameManager.Instance.IsGameOver)
+        if (GameManager.Instance.IsGameplayBlocked)
             return;
 
         health?.ApplyRegeneration(Time.deltaTime);
@@ -62,7 +62,7 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
 
     public int TakeDamage(DamageContext context)
     {
-        if (health == null || GameManager.Instance.IsGameOver)
+        if (health == null || GameManager.Instance.IsGameplayBlocked)
             return 0;
 
         int appliedDamage = health.TakeDamage(context);
@@ -81,7 +81,7 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
 
     public void SpawnUnit(UnitType unitType)
     {
-        if (GameManager.Instance.IsGameOver)
+        if (GameManager.Instance.IsGameplayBlocked)
             return;
 
         if (unitType == null)

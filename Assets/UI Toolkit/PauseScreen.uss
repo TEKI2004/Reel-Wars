@@ -1,0 +1,86 @@
+.pause-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    padding-top: 260px;
+
+    background-color: rgba(0, 0, 0, 0.25);
+
+    align-items: center;
+    justify-content: center;
+
+    display: none;
+
+    color: white;
+    -unity-font-style: bold;
+}
+
+.pause-overlay.shown {
+    display: flex;
+}
+
+
+/* ==== TITLE ==== */
+
+.pause-title {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 48px;
+}
+
+.pause-letter {
+    width: 88px;
+    flex-shrink: 0;
+
+    font-size: 84px;
+    letter-spacing: 0;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* ==== RESUME ==== */
+
+.resume-button {
+    width: 380px;
+    height: 96px;
+
+    font-size: 32px;
+    letter-spacing: 8px;
+    -unity-font-style: bold;
+
+    color: white;
+    background-color: rgba(0, 0, 0, 0.45);
+
+    border-width: 2px;
+    border-color: rgb(204, 204, 204);
+    border-radius: 8px;
+
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+
+.resume-button:hover {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.resume-button:active {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+
+/* ==== HINT ==== */
+
+.pause-hint {
+    font-size: 22px;
+    letter-spacing: 4px;
+    -unity-text-align: middle-center;
+
+    margin: 0;
+    margin-bottom: 40px;
+}

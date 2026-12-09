@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/PauseScreen.uss"/>
+
+    <ui:VisualElement name="PauseOverlay" class="pause-overlay">
+
+        <ui:VisualElement class="pause-title">
+            <ui:Label text="P" class="pause-letter"/>
+            <ui:Label text="A" class="pause-letter"/>
+            <ui:Label text="U" class="pause-letter"/>
+            <ui:Label text="S" class="pause-letter"/>
+            <ui:Label text="E" class="pause-letter"/>
+            <ui:Label text="D" class="pause-letter"/>
+        </ui:VisualElement>
+
+        <ui:Label text="PRESS ESC OR ENTER" class="pause-hint"/>
+        
+        <ui:Button name="ResumeButton" text="RESUME" class="resume-button"/>
+    </ui:VisualElement>
+</ui:UXML>

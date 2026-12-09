@@ -24,8 +24,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private OscarSeasonController leftOscarSeason;
     [SerializeField] private OscarSeasonController rightOscarSeason;
 
-    private float matchStartTime;
+    private float matchStartTime = -1f;
+
     public bool IsGameOver { get; private set; }
+    public bool IsPaused { get; private set; }
+    public bool IsGameplayBlocked => IsGameOver || IsPaused;
+
+    public event Action<bool> OnPauseChanged;
     public event Action OnMatchEnded;
     public event Action<(string WinnerId, float MatchDuration)> OnMatchResultAvailable;
 
@@ -92,7 +97,7 @@ public class GameManager : MonoBehaviour
                 await loadingScreen.HideAsync();
             Debug.Log($"[Startup] Game ready: {timer.ElapsedMilliseconds} ms");
 
-            matchStartTime = Time.unscaledTime;
+            matchStartTime = Time.time;
         }
         catch (Exception exception)
         {
@@ -159,6 +164,18 @@ public class GameManager : MonoBehaviour
         Debug.LogError($"Oscar Season controller not found for owner ID: {ownerId}");
         return null;
     }
+    public void SetPaused(bool paused)
+    {
+        if (matchStartTime < 0f || IsGameOver || IsPaused == paused)
+            return;
+
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
+
+        OnPauseChanged?.Invoke(IsPaused);
+    }
+
+    public void TogglePause() => SetPaused(!IsPaused);
 
     public void EndMatch(BaseBehaviour defeatedBase)
     {
@@ -168,7 +185,7 @@ public class GameManager : MonoBehaviour
         IsGameOver = true;
 
         string winnerId = defeatedBase == leftBase ? rightBase.OwnerId : leftBase.OwnerId;
-        float matchDuration = Time.unscaledTime - matchStartTime;
+        float matchDuration = Time.time - matchStartTime;
 
         OnMatchEnded?.Invoke();
         OnMatchResultAvailable?.Invoke((winnerId, matchDuration));
@@ -178,6 +195,8 @@ public class GameManager : MonoBehaviour
     {
         if (Instance != this)
             return;
+
+        Time.timeScale = 1f;
 
         ExternalAssetLoader.ReleaseAll();
         Instance = null;
