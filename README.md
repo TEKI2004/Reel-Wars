@@ -1,85 +1,72 @@
-# Reel Wars – Játékmechanikák és Architektúra
+# Reel Wars
 
-## Áttekintés
+**Reel Wars** is a local two-player, real-time strategy game developed in Unity. Players take control of opposing movie studios, recruit iconic film-inspired characters, unlock new movie genres, and compete to destroy each other's studio.
 
-A játék egy kétjátékos, filmes témájú stratégiai játék, ahol a játékosok saját filmstúdiójukat irányítják. A cél az ellenfél stúdiójának elpusztítása különböző filmes karaktereket reprezentáló egységek segítségével.
+The game combines automatic unit combat, resource management, branching progression, passive abilities, and interactive quick-time events (QTEs).
 
-A játék során a játékosok:
-- Box Office bevételt gyűjtenek
-- Popularity pontokat szereznek
-- új műfajakat (Genre) nyitnak meg
-- egyedi passzív képességeket szereznek
+## Gameplay
 
----
+Two players compete on a shared battlefield, each controlling a movie studio positioned on opposite sides of the arena.
 
-# Fő játékmenet
+The objective is simple: **destroy the opponent's studio before your own is destroyed.**
 
-A játékos egységeket idéz meg a Clapperboard HUD segítségével.
+Players manage their resources and purchase units, which automatically advance toward the opposing studio, engage enemies, and attack targets within range.
 
-Minden egység:
-- pénzbe kerül
-- rendelkezik életerővel
-- sebzést okoz
-- automatikusan mozog és harcol
+Each player can independently develop their studio, choose new movie genres, and activate temporary advantages through special gameplay events.
 
-Az egységek célja az ellenséges bázis elpusztítása.
+### Core mechanics
 
----
+#### Units and combat
 
-# Gazdasági rendszer
+Units are divided into three roles:
 
-A gazdasági rendszer alapját a `BoxOffice` osztály biztosítja.
+| Role | Description |
+|---|---|
+| **Melee** | Close-range units that engage enemies directly. |
+| **Ranged** | Units capable of attacking from a greater distance. |
+| **Heavy** | Generally more expensive units with distinct combat statistics, often emphasizing durability or damage. |
 
-Feladata:
+Every unit has configurable attributes, including cost, health, damage, attack range, attack cooldown, and movement speed.
 
-- aktuális pénz nyilvántartása
-- pénzköltés kezelése
-- jutalmak jóváírása
+Once spawned, units move and fight automatically. They detect nearby enemies, select targets, and attack according to their combat statistics.
 
-A játékos csak akkor tud egységet létrehozni, ha rendelkezik elegendő pénzzel.
+Units can also receive special effects from their current movie genre.
 
-Kapcsolódó osztályok:
+#### Box Office – Economy
 
-- `BoxOffice`
-- `Player`
-- `UnitType`
-- `StatsConfig`
+**Box Office** represents the player's available money.
 
----
+Money is primarily used to purchase units. Players receive additional money by destroying enemy units and successfully completing Simon QTE challenges.
 
-# Popularity rendszer
+The amount awarded for defeating a unit depends on its cost and the configured reward multiplier.
 
-A fejlődés alapját a Popularity pontok jelentik.
+Attempting to spawn units while the studio's spawn area is occupied results in a money penalty. The penalty scales with the player's current Popularity tier.
 
-A rendszer megvalósítása:
+#### Popularity – Progression
 
-- `Popularity`
-- `PopularityConfig`
+**Popularity** represents the player's progression throughout the match.
 
-Tárolt adatok:
+Destroying enemy units and completing Simon QTE challenges awards Popularity points. Reaching predefined thresholds increases the player's tier and unlocks new movie genres.
 
-- `CurrentPoints`
-- `CurrentTier`
+Each player progresses independently.
 
-Popularity pontot a játékos ellenséges egységek megsemmisítésével szerez.
+Popularity is displayed through a vertical meter beside each studio, providing visual feedback about the current score, progression thresholds, and Oscar Season status.
 
-A pontszám elérésekor a játékos új műfajat választhat.
+#### Movie genres
 
----
+Genres form a branching progression system. Each genre defines:
 
-# Genre rendszer
+- Three available units: Melee, Ranged, and Heavy.
+- A passive ability affecting combat or economy.
+- The next genres available for selection.
 
-A műfajokat a `GenreNode` ScriptableObject reprezentálja.
+When a new genre becomes available, the player selects one of two options through an animated selection interface.
 
-Egy műfaj tartalmaz:
+The selection replaces the player's available unit lineup and updates their passive ability. Already spawned units retain the passive ability assigned when they were created.
 
-- Melee egységet
-- Ranged egységet
-- Heavy egységet
-- passzív képességet
-- következő választható műfajakat
+### Genre progression
 
-## Genre fa
+The default game configuration provides the following progression:
 
 ```text
 Black & White
@@ -91,279 +78,316 @@ Black & White
     └── Sci-Fi
 ```
 
----
+| Genre | Melee | Ranged | Heavy | Passive |
+|---|---|---|---|---|
+| Black & White | Chaplin | Cameraman | King Kong | None |
+| Classic | Zorro | Columbo | Frankenstein | Death Refund |
+| Modern | Indiana Jones | Rambo | Terminator | Critical Hit Chance |
+| Drama | Forrest Gump | The Godfather | Titanic | Last Stand |
+| Comedy | Mr. Bean | Jack Sparrow | Shrek | Dodge Chance |
+| Action | Deadpool | John Wick | Hulk | Regeneration |
+| Sci-Fi | Darth Vader | Neo | Thanos | First Attack Bonus |
 
-# Genre-ek és egységeik
+An additional **Horror** genre is defined through the external configuration, featuring Chucky, Ghostface, Pennywise, and the Lifesteal passive ability.
 
-## Black & White
+With the current default maximum tier of 3, Horror is not reachable through normal genre progression. It can be selected as the starting genre or used in custom configurations.
 
-- Chaplin
-- Cameraman
-- King Kong
+### Passive abilities
 
-Passive:
-- Partial refund on death
+Passive abilities introduce different strategic advantages.
 
-## Classic
+| Ability | Effect |
+|---|---|
+| **Dodge Chance** | Provides a chance to avoid incoming damage entirely. |
+| **Critical Hit Chance** | Provides a chance to deal double damage. |
+| **First Attack Bonus** | Increases the damage of a unit's first attack. |
+| **Lifesteal** | Restores health based on damage dealt. |
+| **Regeneration** | Gradually restores health over time. |
+| **Last Stand** | Restores a portion of maximum health after the first otherwise lethal hit. |
+| **Death Refund** | Returns part of a unit's purchase cost when it dies. |
 
-- Columbo
-- Zorro
-- Frankenstein
+Passive abilities also apply to studios where relevant, with adjusted effects for balance.
 
-Passive:
-- Faster popularity gain
+For example, studio regeneration and Last Stand use reduced effectiveness compared to units. The First Attack Bonus passive gives the studio a special defensive effect: the first attacker is eliminated after its attack has been processed.
 
-## Modern
+### Oscar Season
 
-- Indiana Jones
-- Rambo
-- Terminator
+**Oscar Season** is a temporary power-up event activated when a player reaches maximum Popularity.
 
-Passive:
-- Bonus attack range
+During the event:
 
-## Drama
+- The studio's Oscar trophy moves onto the battlefield.
+- An animated timer displays the remaining duration.
+- The player's units receive increased movement and attack speed.
+- Additional Popularity gains are temporarily disabled.
 
-- The Godfather
-- Forrest Gump
-- Titanic
+Once Oscar Season ends, the temporary bonuses are removed, the trophy returns to its original position, and Popularity is reset to the configured threshold.
 
-Passive:
-- Bonus attack speed
+Each player has an independent Oscar Season controller, allowing both studios to experience the event separately.
 
-## Comedy
+### Simon QTE
 
-- Mr. Bean
-- Jack Sparrow
-- Shrek
+The game features a Simon-style quick-time event system designed to introduce additional player interaction during automatic combat.
 
-Passive:
-- Dodge chance
+At configurable intervals, each player receives a sequence of four directional inputs to memorize and reproduce.
 
-## Action
+The sequence is displayed before the player can enter it. Each input must be completed within the configured time limit.
 
-- Deadpool
-- John Wick
-- Hulk
+An incorrect input or timeout causes the sequence to be replayed, allowing another attempt.
 
-Passive:
-- Bonus damage
+Successfully completing the sequence awards Box Office money and Popularity points.
 
-## Sci‑Fi
+The system also adapts the frequency of challenges based on the players' relative economic and progression states. Players at a disadvantage can receive challenges sooner, and players without units can receive them more frequently.
 
-- Darth Vader
-- Neo
-- Thanos
+Simon QTE supports both keyboard and mouse interaction.
 
-Passive:
-- Bonus movement speed
+## Controls
 
----
+Both players share a single keyboard. Gameplay buttons can also be clicked with the mouse.
 
-# Unit rendszer
+| Action | Player 1 (Left) | Player 2 (Right) |
+|---|---|---|
+| Spawn Melee | `1` | `←` |
+| Spawn Ranged | `2` | `↓` |
+| Spawn Heavy | `3` | `→` |
+| Choose upper genre | `W` | `Right Shift` |
+| Choose lower genre | `S` | `Right Ctrl` |
+| Simon QTE – Up | `W` | `Numpad 8` |
+| Simon QTE – Right | `D` | `Numpad 6` |
+| Simon QTE – Down | `S` | `Numpad 5` |
+| Simon QTE – Left | `A` | `Numpad 4` |
 
-Az egységek működését a `UnitBehaviour` osztály valósítja meg.
+**Pause / Resume:** `Esc`, `Enter`, `Numpad Enter`, or `Space`.
 
-Az egységek statisztikáit a `UnitType` ScriptableObject tárolja.
+The game can also be resumed using the on-screen button. After a match ends, the result screen displays the winner and match duration and provides a rematch option.
 
-Főbb attribútumok:
+The current gameplay input bindings are keyboard-based; native gamepad gameplay bindings are not configured.
 
-- Cost
-- Damage
-- MaxHealth
-- MoveSpeed
-- AttackRange
-- AttackCooldown
+## User interface
 
-Az egységek három kategóriába sorolhatók:
+The interface uses Unity UI Toolkit alongside world-space visual elements.
 
-- Melee
-- Ranged
-- Heavy
+Main components include:
 
-Kapcsolódó osztályok:
+- **Clapperboard HUD:** Displays each player's name, current genre, passive ability, available units, unit costs, and Box Office balance.
+- **Genre selection:** An animated two-option interface for choosing the next genre.
+- **Popularity meters:** World-space indicators showing progression and Oscar Season status.
+- **Oscar Season timer:** Displays the remaining duration of the temporary power-up.
+- **Simon QTE panels:** Present directional sequences, input feedback, and time limits.
+- **Combat feedback:** Floating damage-related effects, monetary rewards, Popularity rewards, and passive ability indicators.
+- **Game screens:** Loading, pause, and match-result screens.
 
-- `UnitBehaviour`
-- `UnitType`
-- `UnitRole`
+The interface provides visual feedback for unsuccessful purchases, blocked spawn areas, and changes to game resources.
 
----
+## Technology
 
-# Bázis rendszer
+| Component | Technology |
+|---|---|
+| Game engine | Unity 6 (6000.4.0f1) |
+| Programming language | C# |
+| Rendering | Universal Render Pipeline (URP) |
+| User interface | Unity UI Toolkit, TextMesh Pro |
+| Input | Unity Input System |
+| Configuration | JSON, Newtonsoft.Json, ScriptableObjects |
+| External 3D models | glTFast (GLB) |
+| Inspector tooling | Odin Inspector |
 
-A játékos stúdióját a `BaseBehaviour` osztály reprezentálja.
+The game is designed primarily for local, two-player desktop gameplay.
 
-Feladata:
+## Getting started
 
-- egységek létrehozása
-- sérülések kezelése
-- játékos referencia tárolása
+### Requirements
 
-A bázis vizuális elemei:
+- Unity Hub
+- Unity Editor **6000.4.0f1**
+- Git
+- Required project packages and dependencies
 
-- stúdió épület
-- neon felirat
-- Popularity Meter
-- Oscar szobor
+### Open the project
 
----
+Clone the repository and switch to the active development branch:
 
-# Popularity Meter
-
-A Popularity nem egyszerű UI progress bar.
-
-A stúdió mellett található egy külön világobjektum:
-
-- függőleges mérőtorony
-- Oscar szobor a tetején
-- aktuális Popularity kijelzés
-
-A mérő a játékos fejlődését reprezentálja.
-
----
-
-# Clapperboard HUD
-
-A felhasználói felület Unity UI Toolkit segítségével készült.
-
-A Clapperboard panel tartalmazza:
-
-- játékosnév
-- aktuális Genre ikon
-- Genre név
-- Passive képesség
-- Box Office érték
-- három egység
-- egység ikonok
-- egység árak
-
-Kapcsolódó osztályok:
-
-- `ClapperboardSpawnerUI`
-- `GenreChoiceUI`
-
----
-
-# Genre választó felület
-
-Szintlépéskor a játékos két új műfaj közül választhat.
-
-A választó felület:
-
-- rombusz alakú
-- két választható Genre ikon
-- billentyűzetes és egér alapú vezérlés
-
-A választás után:
-
-- módosul a `Player.CurrentGenre`
-- frissül a HUD
-- megváltoznak az egységek
-
----
-
-# Input rendszer
-
-A játék az új Unity Input Systemt használja.
-
-Főbb funkciók:
-
-- egység idézés
-- műfajválasztás
-- UI vezérlés
-
-A bemeneteket a `GameInputActions` osztály kezeli.
-
----
-
-# Konfigurációs rendszer
-
-A játék konfigurációi ScriptableObject alapúak.
-
-Főbb konfigurációk:
-
-- `StatsConfig`
-- `BaseStatsConfig`
-- `RewardConfig`
-- `PopularityConfig`
-- `GenreConfig`
-- `BoxOfficeConfig`
-
-Ez lehetővé teszi a játék egyszerű balanszolását kódmódosítás nélkül.
-
----
-
-# Fontosabb osztályok
-
-```text
-GameManager
-Player
-BaseBeaviour
-BoxOffice
-Popularity
-GenreNode
-UnitBeaviour
-UnitType
-ClapperboardSpawnerUI
-GenreChoiceUI
+```bash
+git clone -b features https://github.com/TEKI2004/Reel-Wars.git
 ```
 
+Open the cloned directory through Unity Hub using the specified Unity Editor version.
+
+Allow Unity to import the assets and restore the packages. Ensure that any required third-party dependencies, including Odin Inspector, are available.
+
+Open the main scene:
+
+```text
+Assets/Scenes/MainScene.unity
+```
+
+Press **Play** to start a match.
+
+The scene is included in the project's build settings.
+
+### Building
+
+Use Unity's Build Profiles to create a desktop build for the desired supported platform.
+
+For Windows builds, the project's post-build script automatically copies the `Config` directory next to the executable.
+
+The resulting directory structure should include:
+
+```text
+Reel Wars/
+├── Reel Wars.exe
+├── Reel Wars_Data/
+└── Config/
+    ├── game-config.json
+    ├── Icons/
+    └── Models/
+```
+
+Keep the `Config` directory beside the executable if external configuration or additional assets are required.
+
+## Configuration
+
+Reel Wars supports external configuration without modifying or recompiling the game's C# code.
+
+The main configuration file is:
+
+```text
+Config/game-config.json
+```
+
+Configuration settings are loaded when the game starts. Restart the game after editing the file to apply changes.
+
+### Quick configuration guide
+
+1. Open `Config/game-config.json` in a text editor.
+2. Modify values in `stats`, `units`, or `genres`. Existing entries may specify only the fields that need to be overridden.
+3. Save the file and restart the game.
+
+For example, to change the starting money and studio health, the JSON can contain:
+
+```json
+{
+  "schemaVersion": 1,
+  "stats": {
+    "startingMoney": 300,
+    "baseHealth": 2500
+  }
+}
+```
+
+The main configuration sections are:
+
+| Section | Purpose |
+|---|---|
+| `stats` | Studio health, starting money, rewards, Popularity, spawn penalties, Oscar Season, and Simon QTE settings. |
+| `units` | Unit costs, damage, health, attack range, attack cooldown, and movement speed. |
+| `genres` | Genre names, passive abilities, available units, and progression branches. |
+
+**Adding custom content**
+
+New units and genres can also be defined in JSON. Each new unit requires a unique ID, complete statistics, a role, and model settings. Its additional assets must follow these paths:
+
+```text
+Config/Models/<unit-id>.glb
+Config/Icons/Units/<unit-id>.png
+Config/Icons/Genres/<genre-id>.png
+```
+
+New genres must reference valid unit IDs and define their progression children. The genre selection system currently expects either zero or two children per genre.
+
+The configuration loader validates the supplied settings before applying them. If loading, validation, or external asset creation fails, the game logs the problem and falls back to its built-in default configuration.
+
+See [`Config/game-config.json`](Config/game-config.json) for the complete configuration and [`Config/_partial-game-config.json`](Config/_partial-game-config.json) for an additional example.
+
+## Project architecture
+
+The project separates game logic, combat entities, configuration, and presentation into dedicated components.
+
+```text
+Assets/
+├── Scenes/                 Main game scene
+├── Scripts/
+│   ├── Bases/              Studio behavior and health
+│   ├── Config/             Runtime configuration and asset loading
+│   ├── Core/               Game state, players, economy, combat
+│   ├── Features/           Genres, HUD, Oscar Season, Simon QTE, screens
+│   ├── Input/              Generated input actions
+│   ├── Shared/             Reusable presentation components
+│   └── Units/              Units, targeting, movement, combat
+├── Resources/              Default game configuration and assets
+├── Prefabs/                Reusable GameObjects
+├── Models/                 Included 3D models
+└── UI Toolkit/             UXML, USS, UI resources
+
+Config/
+├── game-config.json        External game configuration
+├── _partial-game-config.json
+├── Icons/                  External unit and genre icons
+└── Models/                 External GLB models
+```
+
+### Main systems
+
+**Game management**
+
+`GameManager` coordinates initialization, configuration loading, player setup, pausing, and match completion.
+
+`Player` maintains each player's economic state, Popularity, current genre, and progression choices.
+
+**Economy and progression**
+
+`BoxOffice` manages money and purchases, while `Popularity` handles points and tier progression.
+
+Genre definitions are represented by `GenreNode` ScriptableObjects.
+
+**Units and combat**
+
+`BaseBehaviour` manages unit spawning and studio interactions.
+
+`UnitBehaviour` controls unit movement, attack timing, and combat interactions.
+
+`UnitTargeting` maintains detected enemies and movement-blocking entities. `Health`, `UnitHealth`, and `BaseHealth` encapsulate health-related behavior.
+
+**Special gameplay systems**
+
+The Oscar Season system is divided into controller and presentation components.
+
+The Simon QTE system separates its event scheduling and input coordination (`SimonQTEController`), individual challenge state (`SimonQTESession`), and visual presentation (`SimonQTEView`).
+
+**Configuration**
+
+The configuration layer consists of several specialized components:
+
+- `ConfigLoader` reads and deserializes external JSON.
+- `ConfigValidator` checks configuration values and references.
+- `ConfigBuilder` creates runtime configurations and entities.
+- `DefaultAssetRegistry` collects built-in units and genres.
+- `ExternalAssetLoader` loads additional PNG and GLB assets.
+
+Built-in ScriptableObjects provide default values, while external configuration can override them or introduce additional content.
+
+This separation allows gameplay balancing and content customization without changing the core source code.
+
+## Third-party assets and attribution
+
+Reel Wars includes third-party 3D models and other visual assets.
+
+The sources, original creators, and recorded licenses for the documented 3D models are listed in:
+
+**[ASSET_CREDITS.md](ASSET_CREDITS.md)**
+
+The asset credits document covers the recorded sources and licenses; it does not automatically grant rights to the underlying film characters, trademarks, or other protected intellectual property.
+
+Third-party assets remain subject to their respective licensing terms. The credits inventory should be checked against the current project files before redistribution, especially when models are added, removed, or replaced.
+
+## Project status
+
+Reel Wars is a playable game project with its principal gameplay systems implemented.
+
+The current development work focuses on testing, balance adjustments, stability, documentation, and release preparation.
+
+The `features` branch contains the actively developed version of the project.
+
 ---
 
-# További fejlesztési lehetőségek
-
-- Oscar Season események
-- további Genre-ek
-- további Passive képességek
-- speciális egységek
-- vizuális effektek
-- hanghatások
-- animációk
-
----
-
-## Configs
-
-### Game
-
-- `BaseHealth`
-- `StartingMoney`
-
-### Rewards
-
-- `MeleeDeathPoints`
-- `RangedDeathPoints`
-- `HeavyDeathPoints`
-- `CostMultiplier`
-
-### SpamPunishment
-
-- `PenaltyPerTier`
-
-### Popularity
-
-- `StartingPoints`
-- `MaxTier`
-- `BaseLimit`
-- `LinearLimitGrowth`
-- `QuadraticLimitGrowth`
-
-### OscarSeason
-
-- `Duration`
-- `MoveSpeedMultiplier`
-- `AttackSpeedMultiplier`
-
-### Units[*]
-
-- `Cost`
-- `Damage`
-- `MaxHealth`
-- `AttackRange`
-- `AttackCooldown`
-- `MoveSpeed`
-
-## Felhasznált 3D modellek
-
-A modellek készítőit, forrásait és licenceit az
-[ASSET_CREDITS.md](ASSET_CREDITS.md) jegyzék tartalmazza.
+**Reel Wars** — A local two-player strategy game where movie genres, characters, and competing studios meet on the battlefield.
