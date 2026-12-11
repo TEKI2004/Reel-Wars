@@ -11,7 +11,7 @@
       "costMultiplier": 1.2
     },
     "spamPunishment": {
-      "penaltyPerTier": 25
+      "penaltyPerTier": 40
     },
     "popularity": {
       "startingPoints": 0,

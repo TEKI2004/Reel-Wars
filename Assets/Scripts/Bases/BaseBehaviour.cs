@@ -118,7 +118,7 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
         Debug.Log($"{OwnerId} spawned {unitType.UnitName}.");
     }
 
-    private UnitBehaviour CreateUnit(UnitType unitType)
+    private void CreateUnit(UnitType unitType)
     {
         Quaternion rotation = facingDirection == FacingDirection.Right ? Quaternion.identity : Quaternion.Euler(0f, 180f, 0f);
 
@@ -135,8 +135,6 @@ public class BaseBehaviour : MonoBehaviour, IAttackable
 
         if (facingDirection == FacingDirection.Left)
             unit.MirrorVisual();
-
-        return unit;
     }
     private void HandleUnitDied()
     {

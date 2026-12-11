@@ -20,9 +20,9 @@ MonoBehaviour:
     RangedDeathPoints: 7
     HeavyDeathPoints: 15
     CostMultiplier: 1.2
-  SpamPenaltyPerTier: 25
+  SpamPenaltyPerTier: 40
   Popularity:
-    StartingPoints: 100
+    StartingPoints: 0
     MaxTier: 3
     BaseLimit: 3
     LinearLimitGrowth: 90

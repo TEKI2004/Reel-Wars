@@ -1694,8 +1694,8 @@ MonoBehaviour:
   gameRuntimeRoot: {fileID: 997939373}
   loadingScreen: {fileID: 961058167}
   showLoadingScreen: 1
-  leftPlayerName: Egyes
-  rightPlayerName: Kettes
+  leftPlayerName: Player1
+  rightPlayerName: Player2
   leftBase: {fileID: 237540033}
   rightBase: {fileID: 841109261}
   leftOscarSeason: {fileID: 1742667910}
